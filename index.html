@@ -150,7 +150,7 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <div id="seq"></div><button id="add">+ Tempo</button>
 <p>Nos quadros: um toque liga a nota, dois deixam forte, três apagam.</p>
 <div class="row"><label for="phClick">Click junto</label><input id="phClick" type="checkbox" data-c="clickOn"></div>
-<p>Som da frase:</p><div class="chips rola" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button></div>
+<p>Som da frase:</p><div class="chips rola" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button></div>
 </div>
 <div id="t-swing" hidden>
 <div id="swings" class="chips"></div><p id="swingT"></p>
@@ -188,13 +188,13 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <section id="v-sound" hidden><h2 class="tit">Configurações</h2>
 <div id="cores" class="cores" role="group" aria-label="Cor do app"><button data-cor="roxo" aria-label="Roxo"><i style="background:#7d45d1"></i></button><button data-cor="azul" aria-label="Azul"><i style="background:#0166db"></i></button><button data-cor="verde" aria-label="Verde"><i style="background:#018241"></i></button><button data-cor="ambar" aria-label="Âmbar"><i style="background:#965f04"></i></button><button data-cor="vermelho" aria-label="Vermelho"><i style="background:#c81927"></i></button><button data-cor="rosa" aria-label="Rosa"><i style="background:#be1b72"></i></button><button data-cor="cinza" aria-label="Cinza"><i style="background:#6c6b73"></i></button></div>
 <div class="voz" data-voz="clickOn"><div class="row"><label for="v-click-on"><b>Click</b></label><input id="v-click-on" type="checkbox" data-c="clickOn"></div>
-<div class="chips" data-k="sound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
+<div class="chips" data-k="sound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
 <input id="v-click-vol" type="range" min="0" max="100" data-r="clickVol" aria-label="Volume: Click"></div>
 <div class="voz" data-voz="subOn"><div class="row"><label for="v-sub-on"><b>Subdivisão</b></label><input id="v-sub-on" type="checkbox" data-c="subOn"></div>
-<div class="chips" data-k="subSound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
+<div class="chips" data-k="subSound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
 <input id="v-sub-vol" type="range" min="0" max="100" data-r="subVol" aria-label="Volume: Subdivisão"></div>
 <div class="voz" data-voz="ph"><div class="row"><label for="v-ph-on"><b>Frase</b></label><input id="v-ph-on" type="checkbox" data-c="ph"></div>
-<div class="chips rola" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button></div>
+<div class="chips rola" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button></div>
 <input id="v-ph-vol" type="range" min="0" max="100" data-r="phVol" aria-label="Volume: Frase"></div>
 <p>Quando a frase toca, ela entra no lugar da subdivisão.</p>
 <label for="vol" class="sub" style="display:block">Volume geral</label><input id="vol" type="range" min="0" max="100" data-r="vol">
@@ -317,26 +317,30 @@ function tick(){
   if(!e.mute&&e.k==='note'&&!S.ph&&S.subOn&&!e.rest&&(e.sub>1||!S.clickOn))sound({...e,k:'sub'},at);
   e.t=cur;vis.push(e)
  }}
-let kit,bk;function drum(e,t){if(NOVOS[S.phSound])return hit1(S.phSound,t,(S.phVol/85)**2*.8*(e.a>1?1:.5),e.a>1);const g=ctx.createGain(),b=ctx.createBufferSource(),v={hat:0,snare:1,kick:2}[S.phSound];g.gain.value=(S.phVol/85)**2*(v==null?.8:[.45,.6,.9][v])*(e.a>1?1:.5);b.buffer=v==null?bk[e.a>1?0:1]:kit[v];b.connect(g).connect(out);b.start(t)}
+let kit,bk;function drum(e,t){if(NOVOS[S.phSound]||GRAVADOS[S.phSound])return hit1(S.phSound,t,(S.phVol/85)**2*.8*(e.a>1?1:.5),e.a>1);const g=ctx.createGain(),b=ctx.createBufferSource(),v={hat:0,snare:1,kick:2}[S.phSound];g.gain.value=(S.phVol/85)**2*(v==null?.8:[.45,.6,.9][v])*(e.a>1?1:.5);b.buffer=v==null?bk[e.a>1?0:1]:kit[v];b.connect(g).connect(out);b.start(t)}
 function synth(len,fn){const r=ctx.sampleRate,b=ctx.createBuffer(1,r*len,r),d=b.getChannelData(0);let last=0,max=0;
  for(let i=0;i<d.length;i++){const w=Math.random()*2-1;d[i]=fn(i/r,w,w-last)*Math.min(1,i/r/.0005,(d.length-i)/r/.005);last=w;max=Math.max(max,Math.abs(d[i]))}
  for(let i=0;i<d.length;i++)d[i]*=.9/max;return b}
 // percussão extra: cada som é [duração, forma da onda, ajuste para soar tão alto quanto o woodblock]
 const TAU=6.28318,NOVOS={
  clave:[.12,t=>Math.sin(TAU*2350*t)*Math.exp(-t/.02)+.25*Math.sin(TAU*4900*t)*Math.exp(-t/.006),.8],
- tamb:[.14,(t,w,h)=>Math.sin(TAU*(820*t-1.2*Math.exp(-t/.008)))*Math.exp(-t/.026)+.5*Math.sin(TAU*1390*t)*Math.exp(-t/.014)+.35*h*Math.exp(-t/.004),1],
  aro:[.09,(t,w,h)=>Math.sin(TAU*1720*t)*Math.exp(-t/.009)+.6*Math.sin(TAU*480*t)*Math.exp(-t/.013)+.4*h*Math.exp(-t/.003),1.5],
- agogo:[.38,t=>(Math.sin(TAU*1180*t)+.6*Math.sin(TAU*1795*t)+.3*Math.sin(TAU*3170*t)*Math.exp(-t/.03))*Math.exp(-t/.09),.58],
  ganza:[.11,(t,w,h)=>h*(t<.016?(t/.016)**2:Math.exp(-(t-.016)/.02)),1.5]};
+// gravações reais (VCSL, domínio público): [forte, normal, volume do forte, volume do normal], ajustados por medição
+const GRAVADOS={agogo:['agogo-agudo','agogo-grave',1.4,1],tamb:['tamborim-forte','tamborim',1.6,1.7],bongo:['bongo-forte','bongo',1.4,1.45]},arquivos={},gravado={};
+for(const[a,b]of Object.values(GRAVADOS))for(const n of[a,b])arquivos[n]=fetch(`sons/${n}.wav`).then(x=>x.ok?x.arrayBuffer():null).catch(()=>null);
+const decodifica=()=>Promise.all(Object.entries(arquivos).map(async([n,p])=>{const b=await p;if(b&&!gravado[n])gravado[n]=await new Promise((ok,no)=>ctx.decodeAudioData(b.slice(0),ok,no)).catch(()=>null)}));
 let extra={};
-function hit1(name,t,vol,forte){const g=ctx.createGain(),b=ctx.createBufferSource();g.gain.value=vol*NOVOS[name][2];b.buffer=extra[name];b.playbackRate.value=forte?1.12:1;b.connect(g).connect(out);b.start(t)}
+function hit1(name,t,vol,forte){const g=ctx.createGain(),b=ctx.createBufferSource(),q=GRAVADOS[name];
+ if(q){b.buffer=gravado[q[forte?0:1]]||blocks[forte?1:0];g.gain.value=vol*q[forte?2:3]}else{b.buffer=extra[name];g.gain.value=vol*NOVOS[name][2];b.playbackRate.value=forte?1.12:1}
+ b.connect(g).connect(out);b.start(t)}
 const makeKit=()=>[synth(.09,(t,w,h)=>h*Math.exp(-t/.018)),
  synth(.2,(t,w,h)=>(.6*w+.3*h)*Math.exp(-t/.045)+.8*Math.sin(6.28318*190*t)*Math.exp(-t/.03)),
  synth(.3,(t,w)=>Math.tanh(1.8*Math.sin(6.28318*(55*t+7*(1-Math.exp(-t/.03)))))*Math.exp(-t/.085)+.25*w*Math.exp(-t/.003))];
 function sound(e,t){
  const isSub=e.k==='sub',poly=e.k==='poly',lv=isSub?1:poly?2:e.lv,g=ctx.createGain(),dyn=isSub&&S.swing==='samba'&&e.sub===4?1+(SAMBAV[e.i]-1)*Math.min(ginga(),1.6):1;
  const v=(isSub?.9:[0,.32,.6,1][lv])*((isSub?S.subVol:poly?100:S.clickVol)/100)**2;if(v<=0)return;
- const kind=isSub?S.subSound:S.sound;if(NOVOS[kind]&&!poly)return hit1(kind,t,v*dyn,lv===3);
+ const kind=isSub?S.subSound:S.sound;if((NOVOS[kind]||GRAVADOS[kind])&&!poly)return hit1(kind,t,v*dyn,lv===3);
  const f=poly?620:[1000,1000,1250,1750][lv],len={block:.16,low:.16,click:.025,beep:.09,hat:lv===3?.12:.05}[kind]||.09;
  let s;g.connect(out);
  if(kind==='block'||kind==='low'){g.gain.value=v*dyn;s=ctx.createBufferSource();s.buffer=blocks[poly?2:kind==='low'?3:lv===3?1:0];s.connect(g);s.start(t);return}
@@ -355,10 +359,10 @@ function wood(f){const r=ctx.sampleRate,b=ctx.createBuffer(1,r*.16,r),d=b.getCha
 let clock;try{clock=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),25)'])));clock.onmessage=tick;clock.onerror=()=>{clock=null;setInterval(tick,25)}}catch{setInterval(tick,25)}
 function boot1(){
  if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=(S.vol/100)**2;out.connect(ctx.destination);
-  noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;blocks=[wood(830),wood(1110),wood(560),wood(610)];kit=makeKit();for(const n in NOVOS)extra[n]=synth(...NOVOS[n]);bk=[wood(1320),wood(960)]}
+  noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;blocks=[wood(830),wood(1110),wood(560),wood(610)];kit=makeKit();for(const n in NOVOS)extra[n]=synth(...NOVOS[n]);decodifica();bk=[wood(1320),wood(960)]}
 }
 // parado, tocar num som mostra como ele é: forte, normal, normal
-let prova=0;async function amostra(k){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}boot1();try{await ctx.resume()}catch{return}if(on||performance.now()-prova<120)return;prova=performance.now();const t=ctx.currentTime+.05;
+let prova=0;async function amostra(k){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}boot1();try{await ctx.resume();await decodifica()}catch{return}if(on||performance.now()-prova<120)return;prova=performance.now();const t=ctx.currentTime+.05;
  [0,.28,.56].forEach((d,i)=>k==='phSound'?drum({a:i?1:2},t+d):sound(k==='sound'?{k:'click',lv:i?2:3}:{k:'sub',i:0,sub:2},t+d))}
 async function start(){
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
