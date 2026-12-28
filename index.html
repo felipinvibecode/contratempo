@@ -39,7 +39,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main{flex:1 1 0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 main section{padding-block:4px 24px}
 #v-play{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding-block:12px 8px}
-#now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+#now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
 #now button{padding:5px 2px;line-height:1.2;font-size:14px;min-height:48px;white-space:nowrap;overflow:hidden}#now small{display:block;font-size:13px;color:var(--dim)}
 #now button[aria-expanded=true]{background:var(--fill)}#now [aria-expanded=true] small{color:var(--ink)}
 .tabs{display:flex;position:sticky;top:0;background:var(--bg);z-index:1;border-bottom:1px solid var(--line);margin-bottom:12px}
@@ -68,6 +68,9 @@ summary{min-height:52px;display:flex;align-items:center;justify-content:space-be
 #perms button[aria-pressed=true]{background:var(--fill)}#perms [aria-pressed=true] i.y{background:var(--ink)}
 .ds i.r{background:none;box-shadow:inset 0 0 0 1px #5c4a7a}
 #mini{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}#mini button{background:none;padding:0;font-size:24px}#mini #back{line-height:1;font-variant-numeric:tabular-nums}#back b{display:block;font-size:26px;font-weight:400}#back small{font-size:13px;color:var(--hot)}
+#v-play{position:relative}.orb{position:absolute;left:0;bottom:12px;width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--hot)}.orb.dir{left:auto;right:0}
+.orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tit{margin:8px 0 14px}
 #dial{position:relative;width:min(80vw,340px,max(230px,calc(100vh - 390px)));margin:auto}
 #dial svg{display:block;width:100%;touch-action:none;cursor:grab;border-radius:50%}
 #face{position:absolute;inset:0;display:grid;grid-template-columns:44px 112px 44px;align-items:center;justify-content:center;pointer-events:none}
@@ -100,11 +103,13 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 #play{width:72px;height:72px;border-radius:50%;padding:0;justify-self:end;background:var(--fill);color:var(--ink);display:grid;place-items:center}
 #play svg{width:30px;height:30px;fill:currentColor}
 </style></head><body>
-<header><h1>Contratempo</h1><div id="grid"></div><div id="poly" hidden></div><nav id="now" aria-label="Menus"><button data-go="rhythm" aria-expanded="false"><small>Ritmo</small><span id="n-rhythm"></span></button><button data-go="train" aria-expanded="false"><small>Treino</small><span id="n-train"></span></button><button data-go="more" aria-expanded="false"><small>Mais</small><span id="n-more"></span></button></nav></header>
+<header><h1>Contratempo</h1><div id="grid"></div><div id="poly" hidden></div><nav id="now" aria-label="Menus"><button data-go="rhythm" aria-expanded="false"><small>Ritmo</small><span id="n-rhythm"></span></button><button data-go="train" aria-expanded="false"><small>Treino</small><span id="n-train"></span></button></nav></header>
 <main>
 <section id="v-play">
 <div id="dial"><svg id="ring" viewBox="0 0 300 300" role="slider" tabindex="0" aria-label="Andamento. Gire para mudar o BPM" aria-valuemin="20" aria-valuemax="300"><circle cx="150" cy="150" r="134" fill="#0d0814" stroke="#3b2a5c" stroke-width="3"/><g id="ticks" stroke="#6d5594" stroke-width="2" stroke-linecap="round"></g><circle id="knob" cx="150" cy="16" r="13" fill="#8a4fe3"/></svg>
 <div id="face"><button id="down" aria-label="Diminuir 1 BPM">−</button><input id="bpmIn" type="number" inputmode="numeric" min="20" max="300" aria-label="Batidas por minuto"><button id="up" aria-label="Aumentar 1 BPM">+</button><span>BPM</span></div></div>
+<button class="orb" data-go="sound" aria-label="Configurações de som"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
+<button class="orb dir" data-go="presets" aria-label="Presets"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
 </section>
 <section id="v-rhythm" hidden><div class="tabs"><button data-tab="beats">Compasso</button><button data-tab="phrase">Frase</button><button data-tab="swing">Swing</button></div>
 <div id="t-beats" hidden>
@@ -120,7 +125,6 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <details id="more"><summary><span>Mais opções</span></summary>
 <div class="row"><label for="mix">Uma subdivisão para cada tempo</label><input id="mix" type="checkbox" data-c="mix"></div>
 <div class="row"><label for="auto">Trocar de subdivisão sozinho</label><input id="auto" type="checkbox" data-c="auto"></div>
-<div class="row"><label for="count">Contagem antes de começar</label><input id="count" type="checkbox" data-c="count"></div>
 <details id="pd"><summary>Permutações prontas</summary>
 <div data-if="auto" class="row"><span>Subdivisão</span><div id="psubs" class="chips"></div></div>
 <p id="pnone">Escolha uma subdivisão de 2 ou mais notas para ver as permutações.</p>
@@ -173,8 +177,7 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <p>Ao parar, o BPM volta para o valor inicial.</p></div>
 </div>
 </section>
-<section id="v-more" hidden><div class="tabs"><button data-tab="sound">Som</button><button data-tab="presets">Presets</button></div>
-<div id="t-sound" hidden>
+<section id="v-sound" hidden><h2 class="tit">Configurações</h2>
 <div class="voz" data-voz="clickOn"><div class="row"><label for="v-click-on"><b>Click</b></label><input id="v-click-on" type="checkbox" data-c="clickOn"></div>
 <div class="chips" data-k="sound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
 <input id="v-click-vol" type="range" min="0" max="100" data-r="clickVol" aria-label="Volume: Click"></div>
@@ -186,10 +189,10 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <input id="v-ph-vol" type="range" min="0" max="100" data-r="phVol" aria-label="Volume: Frase"></div>
 <p>Quando a frase toca, ela entra no lugar da subdivisão.</p>
 <label for="vol" class="sub" style="display:block">Volume geral</label><input id="vol" type="range" min="0" max="100" data-r="vol">
-</div>
-<div id="t-presets" hidden>
+<div class="row"><label for="count">Contagem antes de começar</label><input id="count" type="checkbox" data-c="count"></div>
+</section>
+<section id="v-presets" hidden><h2 class="tit">Presets</h2>
 <form id="save"><input id="name" maxlength="40" placeholder="Nome do preset" aria-label="Nome do preset"><button>Salvar</button></form><div id="list"></div><p id="note">Os presets ficam guardados só neste aparelho.</p>
-</div>
 </section>
 </main>
 <div class="bar"><button id="tap">Tap</button><span id="status"></span><div id="mini" hidden><button id="down2" aria-label="Diminuir 1 BPM">−</button><button id="back" data-go="play"><b></b><small>voltar</small></button><button id="up2" aria-label="Aumentar 1 BPM">+</button></div><button id="play" aria-label="Tocar"></button></div>
@@ -380,7 +383,7 @@ function paint(){
  const u=S.auto?S.subs:used(),ok=S.swing==='samba'?u.includes(4):u.some(x=>x%2===0);
  $('swingT').textContent=SW[S.swing][2]+(S.swing==='straight'||ok?'':S.swing==='samba'?' Só funciona com semicolcheias (4).':' Escolha uma subdivisão par (2, 4, 6 ou 8) para ouvir.');
  const act=[S.mute!=='off'&&(S.mute==='cycle'?`Silêncio ${S.on}:${S.rest}`:`Silêncio ${S.chance}%`),S.polyOn&&`Poli ${S.poly}:${S.beats}`,S.train&&`Até ${S.goal} BPM`].filter(Boolean);
- $('n-rhythm').textContent=S.ph?'Frase, '+total()+' t.':S.auto?'Troca automática':S.mix?(S.beats<7?S.bs.slice(0,S.beats).join(' '):'Por tempo'):SUB[S.sub]+(S.pAuto!=='off'||mask(S.sub)!==ALL(S.sub)?' *':'');$('n-train').textContent=act.length>1?act.length+' ativos':act[0]||'Desligado';$('n-more').textContent='Som, presets';
+ $('n-rhythm').textContent=S.ph?'Frase, '+total()+' t.':S.auto?'Troca automática':S.mix?(S.beats<7?S.bs.slice(0,S.beats).join(' '):'Por tempo'):SUB[S.sub]+(S.pAuto!=='off'||mask(S.sub)!==ALL(S.sub)?' *':'');$('n-train').textContent=act.length>1?act.length+' ativos':act[0]||'Desligado';
  perms();drawPhrase();
  if(!on)shown=S.auto?S.subs[0]:S.sub;if(!on||S.pAuto==='off')shownMask=!on&&S.pAuto!=='off'?combos(shown,Math.min(S.pN,shown))[0]:mask(shown);grid();if(out)out.gain.value=(S.vol/100)**2}
 const set=o=>{Object.assign(S,o);if(o.mix){S.auto=false;S.bs=S.bs||Array(12).fill(S.sub)}if(o.auto)S.mix=false;paint();save()};
@@ -445,7 +448,7 @@ $('perms').onclick=e=>{const b=e.target.closest('button');if(b)setPat(+b.dataset
 $('pn').onclick=e=>{const c=e.target.dataset.c1;if(c!=null)set({pN:+c})};
 $('shift').onclick=()=>{const n=pNow(),m=mask(n);setPat((m<<1|m>>(n-1))&ALL(n))};
 const icon=()=>{$('play').innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 3l14 9-14 9z"/></svg>';$('play').ariaLabel=on?'Parar':'Tocar'};
-let view='play';const tab={rhythm:'beats',train:'mute',more:'sound'};
+let view='play';const tab={rhythm:'beats',train:'mute'};
 function go(v){view=v;all('main>section').forEach(x=>x.hidden=x.id!=='v-'+v);all('#now button').forEach(b=>b.setAttribute('aria-expanded',b.dataset.go===v));
  $('mini').hidden=v==='play';$('status').hidden=v!=='play';if(tab[v])open(v,tab[v]);document.querySelector('main').scrollTop=0}
 function open(v,t){tab[v]=t;all('[id^=t-]',$('v-'+v)).forEach(x=>x.hidden=x.id!=='t-'+t);all('.tabs button',$('v-'+v)).forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));document.querySelector('main').scrollTop=0}
