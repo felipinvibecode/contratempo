@@ -3,7 +3,8 @@
 Metrônomo de estudo em português, gratuito e sem anúncios. Funciona no navegador, pode ser adicionado à tela de início e toca sem internet depois da primeira visita.
 
 - Silêncio aleatório ou em ciclo
-- Subdivisões de 1 a 8, uma por tempo ou com troca automática
+- Subdivisões de 1 a 9, uma por tempo ou com troca automática
+- Click, subdivisão e frase em vozes independentes
 - Swing, incluindo samba com balanço ajustável
 - Frases em blocos de 1 a 9 notas, com partitura
 - Polirritmo, treino de velocidade e presets

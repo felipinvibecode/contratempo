@@ -79,7 +79,9 @@ h2{font-size:21px;line-height:1.1;margin:0 0 12px}h2:not(:first-child){margin-to
 p{margin:8px 0;color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button[aria-pressed=true]{background:var(--fill);color:var(--ink)}
-#asubs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#asubs button{padding:0;min-width:0}#asubs [aria-pressed=true]{background:var(--fill)}
+.nine{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-bottom:10px}.nine button{padding:0;min-width:0;font-size:18px}.nine [aria-pressed=true]{background:var(--fill)}
+.voz{border:1px solid var(--line);border-radius:14px;padding:4px 14px 6px;margin-bottom:10px}.voz.mute .chips,.voz.mute input[type=range]{opacity:.4}
+#more>summary span{color:var(--ink)}#more>summary small{color:var(--dim);font-size:14px;margin-left:8px}
 #allOn{background:none;color:var(--hot);padding:0 4px;flex:none}
 .cells{display:flex;gap:4px}.cells button{flex:1;padding:0;min-width:0;height:64px;border-radius:8px;background:var(--cell);box-shadow:inset 0 0 0 1px #46345f}
 .cells button[aria-pressed=true]{background:var(--fill);box-shadow:none}
@@ -108,17 +110,18 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <div id="t-beats" hidden>
 <div class="row"><span>Tempos por compasso</span><div class="step" data-s="beats" data-min="1" data-max="12"></div></div>
 <div data-if="mix" id="bts"></div>
-<div id="one"><div class="row"><span id="subT"></span><div class="stepx"><button id="subL" aria-label="Menos notas por tempo">−</button><output id="subV"></output><button id="subR" aria-label="Mais notas por tempo">+</button></div></div>
+<div id="one"><p id="subT"></p><div id="nums" class="nine"></div>
 <div id="cells" class="cells"></div>
 <div class="lh"><p>Toque num quadro para ligar ou desligar a nota.</p><button id="allOn">Ligar todas</button></div></div>
-<div data-if="auto"><p>Subdivisões que entram na troca:</p><div id="asubs"></div>
+<div data-if="auto"><p>Subdivisões que entram na troca:</p><div id="asubs" class="nine"></div>
 <div class="chips sub" data-k="order"><button data-v="seq">Em ordem</button><button data-v="pong">Vai e volta</button><button data-v="rand">Aleatória</button></div>
 <div class="row"><span>Trocar a cada (compassos)</span><div class="step" data-s="every" data-min="1" data-max="16"></div></div></div>
-<div class="row" id="pulseRow"><label for="pulse">Marcar o tempo quando a nota 1 não toca</label><input id="pulse" type="checkbox" data-c="pulse"></div>
+<div class="row"><span>Vozes</span><div class="chips"><button data-t="clickOn">Click</button><button data-t="subOn">Subdivisão</button></div></div>
+<details id="more"><summary><span>Mais opções</span></summary>
 <div class="row"><label for="mix">Uma subdivisão para cada tempo</label><input id="mix" type="checkbox" data-c="mix"></div>
 <div class="row"><label for="auto">Trocar de subdivisão sozinho</label><input id="auto" type="checkbox" data-c="auto"></div>
 <div class="row"><label for="count">Contagem antes de começar</label><input id="count" type="checkbox" data-c="count"></div>
-<details><summary>Permutações prontas</summary>
+<details id="pd"><summary>Permutações prontas</summary>
 <div data-if="auto" class="row"><span>Subdivisão</span><div id="psubs" class="chips"></div></div>
 <p id="pnone">Escolha uma subdivisão de 2 ou mais notas para ver as permutações.</p>
 <div id="pbox"><div class="chips sub"><button id="shift">Deslocar uma nota</button></div>
@@ -127,13 +130,14 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <div class="row" data-if="pAuto!off"><span>Trocar a cada (compassos)</span><div class="step" data-s="pEvery" data-min="1" data-max="16"></div></div>
 <p>Quantas notas tocam:</p><div id="pn" class="chips"></div><div id="perms"></div></div>
 </details>
+</details>
 </div>
 <div id="t-phrase" hidden>
 <div class="row"><label for="ph">Tocar a frase</label><input id="ph" type="checkbox" data-c="ph"></div>
 <div class="lh"><p id="phInfo"></p><button id="phUndo" disabled>Desfazer</button></div>
 <div id="seq"></div><button id="add">+ Tempo</button>
 <p>Nos quadros: um toque liga a nota, dois deixam forte, três apagam.</p>
-<div class="row"><label for="phClick">Click junto</label><input id="phClick" type="checkbox" data-c="phClick"></div>
+<div class="row"><label for="phClick">Click junto</label><input id="phClick" type="checkbox" data-c="clickOn"></div>
 <p>Som da frase:</p><div class="chips" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button></div>
 </div>
 <div id="t-swing" hidden>
@@ -171,8 +175,17 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 </section>
 <section id="v-more" hidden><div class="tabs"><button data-tab="sound">Som</button><button data-tab="presets">Presets</button></div>
 <div id="t-sound" hidden>
-<div class="chips" data-k="sound"><button data-v="block">Woodblock</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
-<label for="vol" class="sub" style="display:block">Volume</label><input id="vol" type="range" min="0" max="100" data-r="vol">
+<div class="voz" data-voz="clickOn"><div class="row"><label for="v-click-on"><b>Click</b></label><input id="v-click-on" type="checkbox" data-c="clickOn"></div>
+<div class="chips" data-k="sound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
+<input id="v-click-vol" type="range" min="0" max="100" data-r="clickVol" aria-label="Volume: Click"></div>
+<div class="voz" data-voz="subOn"><div class="row"><label for="v-sub-on"><b>Subdivisão</b></label><input id="v-sub-on" type="checkbox" data-c="subOn"></div>
+<div class="chips" data-k="subSound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
+<input id="v-sub-vol" type="range" min="0" max="100" data-r="subVol" aria-label="Volume: Subdivisão"></div>
+<div class="voz" data-voz="ph"><div class="row"><label for="v-ph-on"><b>Frase</b></label><input id="v-ph-on" type="checkbox" data-c="ph"></div>
+<div class="chips" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button></div>
+<input id="v-ph-vol" type="range" min="0" max="100" data-r="phVol" aria-label="Volume: Frase"></div>
+<p>Quando a frase toca, ela entra no lugar da subdivisão.</p>
+<label for="vol" class="sub" style="display:block">Volume geral</label><input id="vol" type="range" min="0" max="100" data-r="vol">
 </div>
 <div id="t-presets" hidden>
 <form id="save"><input id="name" maxlength="40" placeholder="Nome do preset" aria-label="Nome do preset"><button>Salvar</button></form><div id="list"></div><p id="note">Os presets ficam guardados só neste aparelho.</p>
@@ -190,15 +203,15 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 const $=i=>document.getElementById(i),all=(q,r=document)=>[...r.querySelectorAll(q)];
 const copy=o=>JSON.parse(JSON.stringify(o));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const SUBN=['','semínima','colcheias','tercinas','semicolcheias','quintinas','sextinas','septinas','fusas'];
-const SUB=['','Semínima','Colcheias','Tercinas','Semicolch.','Quintinas','Sextinas','Septinas','Fusas'];
+const SUBN=['','semínima','colcheias','tercinas','semicolcheias','quintinas','sextinas','septinas','fusas','nônuplas'];
+const SUB=['','Semínima','Colcheias','Tercinas','Semicolch.','Quintinas','Sextinas','Septinas','Fusas','Nônuplas'];
 // p = posição (0 a 1) da segunda nota de cada par
 const SW={straight:['Reto',.5,'Todas as notas com a mesma distância.'],sept:['Leve',4/7,'57%: baseado em septinas, quase reto.'],quint:['Médio',.6,'60%: baseado em quintinas, solto.'],trip:['Tercinado',2/3,'67%: o swing clássico de jazz e shuffle.'],hard:['Pesado',.75,'75%: colcheia pontuada e semicolcheia.'],samba:['Samba',0,'Semicolcheias um pouco antecipadas, com a quarta mais marcada.'],custom:['Ajustar',0,'Escolha a posição exata.']};
 const SAMBA=[0,.25,.46,.69],SAMBAV=[1,.55,.7,1.35];
 // barra de 0 a 100: 40 é o balanço de referência (SAMBA), 100 é 2,5 vezes isso
 const ginga=()=>S.ginga/40;
 const blk=(c,d=1)=>({n:c.length,d,c});
-const DEF={bpm:96,beats:4,acc:[3,2,2,2,2,2,2,2,2,2,2,2],sub:2,auto:false,subs:[2,3,4],order:'seq',every:2,swing:'straight',ginga:30,pct:62,pat:{},pulse:true,mix:false,bs:null,pAuto:'off',pN:0,pEvery:2,ph:false,phClick:true,phSound:'block',seq:[blk([2,0,1,1]),blk([1,0,1,0]),blk([1,1,1]),blk([1])],mute:'random',unit:'beat',chance:25,grow:false,keep:true,blind:false,on:3,rest:1,polyOn:false,poly:3,train:false,inc:2,tEvery:4,goal:140,count:true,sound:'block',vol:80};
+const DEF={bpm:96,beats:4,acc:[3,2,2,2,2,2,2,2,2,2,2,2],sub:2,auto:false,subs:[2,3,4],order:'seq',every:2,swing:'straight',ginga:30,pct:62,pat:{},mix:false,bs:null,pAuto:'off',pN:0,pEvery:2,ph:false,clickOn:true,clickVol:100,subOn:true,subSound:'low',subVol:60,phVol:85,phSound:'block',seq:[blk([2,0,1,1]),blk([1,0,1,0]),blk([1,1,1]),blk([1])],mute:'random',unit:'beat',chance:25,grow:false,keep:true,blind:false,on:3,rest:1,polyOn:false,poly:3,train:false,inc:2,tEvery:4,goal:140,count:true,sound:'block',vol:80};
 const BUILT=[
 ['Um, dois, três, quatro por tempo',{bpm:65,mix:true,bs:[1,2,3,4,5,6,7,8,1,2,3,4],mute:'off'}],
 ['Frase: clave 3-2',{bpm:90,sub:1,mute:'off',ph:true,sound:'click',seq:[blk([2,0,0,1]),blk([0,0,1,0]),blk([0,0,1,0]),blk([1,0,0,0])]}],
@@ -213,7 +226,7 @@ const BUILT=[
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 let S={...DEF,acc:[...DEF.acc],...read('ct.state',{})},mine=read('ct.presets',[]);
-const fix=o=>{if(o.sound==='wood')o.sound='block';if(o.mix&&!o.bs)o.bs=Array(12).fill(o.sub);
+const fix=o=>{if(o.phClick===false&&o.ph)o.clickOn=false;delete o.phClick;delete o.pulse;if(o.sound==='wood')o.sound='block';if(o.mix&&!o.bs)o.bs=Array(12).fill(o.sub);
  // versões até a 10 guardavam uma grade com três vozes: junta tudo numa voz só
  if(o.phr){const sq=[];for(let b=0;b<(o.phBars||1);b++)for(let t=0;t<o.beats;t++){const n=o.mix&&o.bs?o.bs[t]:o.ph&&o.phSub||o.sub;
    sq.push(blk(Array.from({length:n},(_,i)=>Math.max(...[0,1,2].map(v=>o.phr[[n,b,t,i,v].join('|')]||0)))))}
@@ -282,10 +295,13 @@ function tick(){
   q.shift();cur=t<ctx.currentTime-.25?ctx.currentTime+.05:t;curP=e.p;
   if(e.k==='end'){curP=0;beat++;if(bar>=0)gb++;continue}
   if(e.k==='cell'&&e.a&&!e.mute)drum(e,Math.max(cur,ctx.currentTime));
-  if(e.k!=='cell'&&!e.mute&&!(e.k==='note'&&S.ph&&(!S.phClick||e.i))&&!(e.k==='note'&&!e.i&&!e.lv)&&(!e.rest||(!e.i&&S.pulse)))sound(e.rest?{k:'pulse'}:e,Math.max(cur,ctx.currentTime));
+  const at=Math.max(cur,ctx.currentTime);
+  if(!e.mute&&(e.k==='count'||e.k==='poly'||(e.k==='note'&&!e.i&&e.lv&&S.clickOn)))sound(e,at);
+  // com uma nota só por tempo, a subdivisão repetiria o click: só soa se ele estiver desligado
+  if(!e.mute&&e.k==='note'&&!S.ph&&S.subOn&&!e.rest&&(e.sub>1||!S.clickOn))sound({...e,k:'sub'},at);
   e.t=cur;vis.push(e)
  }}
-let kit,bk;function drum(e,t){const g=ctx.createGain(),b=ctx.createBufferSource(),v={hat:0,snare:1,kick:2}[S.phSound];g.gain.value=(v==null?.8:[.45,.6,.9][v])*(e.a>1?1:.5);b.buffer=v==null?bk[e.a>1?0:1]:kit[v];b.connect(g).connect(out);b.start(t)}
+let kit,bk;function drum(e,t){const g=ctx.createGain(),b=ctx.createBufferSource(),v={hat:0,snare:1,kick:2}[S.phSound];g.gain.value=(S.phVol/85)**2*(v==null?.8:[.45,.6,.9][v])*(e.a>1?1:.5);b.buffer=v==null?bk[e.a>1?0:1]:kit[v];b.connect(g).connect(out);b.start(t)}
 function synth(len,fn){const r=ctx.sampleRate,b=ctx.createBuffer(1,r*len,r),d=b.getChannelData(0);let last=0,max=0;
  for(let i=0;i<d.length;i++){const w=Math.random()*2-1;d[i]=fn(i/r,w,w-last)*Math.min(1,i/r/.0005,(d.length-i)/r/.005);last=w;max=Math.max(max,Math.abs(d[i]))}
  for(let i=0;i<d.length;i++)d[i]*=.9/max;return b}
@@ -293,10 +309,11 @@ const makeKit=()=>[synth(.09,(t,w,h)=>h*Math.exp(-t/.018)),
  synth(.2,(t,w,h)=>(.6*w+.3*h)*Math.exp(-t/.045)+.8*Math.sin(6.28318*190*t)*Math.exp(-t/.03)),
  synth(.3,(t,w)=>Math.tanh(1.8*Math.sin(6.28318*(55*t+7*(1-Math.exp(-t/.03)))))*Math.exp(-t/.085)+.25*w*Math.exp(-t/.003))];
 function sound(e,t){
- const lv=e.k==='poly'?2:e.k==='pulse'?0:e.k==='note'&&e.i?0:e.lv,g=ctx.createGain(),v=[.28,.32,.6,1][lv]*(e.part&&e.i?1.8:1),poly=e.k==='poly'||e.k==='pulse',dyn=e.k==='note'&&e.i&&S.swing==='samba'&&e.sub===4?1+(SAMBAV[e.i]-1)*Math.min(ginga(),1.6):1;
- const kind=S.sound,f=poly?620:[1000,1000,1250,1750][lv],len={block:.16,click:.025,beep:.09,hat:lv===3?.12:.05}[kind];
+ const isSub=e.k==='sub',poly=e.k==='poly',lv=isSub?1:poly?2:e.lv,g=ctx.createGain(),dyn=isSub&&S.swing==='samba'&&e.sub===4?1+(SAMBAV[e.i]-1)*Math.min(ginga(),1.6):1;
+ const v=(isSub?.9:[0,.32,.6,1][lv])*((isSub?S.subVol:poly?100:S.clickVol)/100)**2;if(v<=0)return;
+ const kind=isSub?S.subSound:S.sound,f=poly?620:[1000,1000,1250,1750][lv],len={block:.16,low:.16,click:.025,beep:.09,hat:lv===3?.12:.05}[kind];
  let s;g.connect(out);
- if(kind==='block'){g.gain.value=v*dyn;s=ctx.createBufferSource();s.buffer=blocks[poly?2:lv===3?1:0];s.connect(g);s.start(t);return}
+ if(kind==='block'||kind==='low'){g.gain.value=v*dyn;s=ctx.createBufferSource();s.buffer=blocks[poly?2:kind==='low'?3:lv===3?1:0];s.connect(g);s.start(t);return}
  g.gain.setValueAtTime(v*.8*dyn,t);g.gain.exponentialRampToValueAtTime(.0005,t+len);
  if(kind==='hat'&&!poly){s=ctx.createBufferSource();s.buffer=noise;const h=ctx.createBiquadFilter();h.type='highpass';h.frequency.value=lv===3?5500:8000;s.connect(h).connect(g)}
  else{s=ctx.createOscillator();s.type=kind==='click'?'square':'sine';s.frequency.setValueAtTime(f,t);s.connect(g)}
@@ -313,7 +330,7 @@ let clock;try{clock=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>po
 async function start(){
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
  if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=(S.vol/100)**2;out.connect(ctx.destination);
-  noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;blocks=[wood(830),wood(1110),wood(560)];kit=makeKit();bk=[wood(1320),wood(960)]}
+  noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;blocks=[wood(830),wood(1110),wood(560),wood(610)];kit=makeKit();bk=[wood(1320),wood(960)]}
  try{await ctx.resume()}catch{$('status').textContent='Som bloqueado, toque de novo';return}
  gb=0;bar=S.count?-1:0;beat=0;q=[];vis=[];seqI=0;pI=0;aSub=0;live=[];active=S.auto?0:S.sub;curP=0;cur=ctx.currentTime+.1;base=S.bpm;on=true;
  icon();tick();requestAnimationFrame(draw);
@@ -330,7 +347,7 @@ function draw(){
   if(e.k==='poly'){mark($('poly'),$('poly').children[e.j],e.mute);continue}
   if(S.mix?S.pAuto!=='off'&&live[e.beat]!==e.mask:e.sub!==shown||e.mask!==shownMask){shown=e.sub;shownMask=e.mask;live[e.beat]=e.mask;grid()}
   if(!e.i){if(document.activeElement!==$('bpmIn'))$('bpmIn').value=e.bpm;knob(e.bpm);$('status').textContent=`${e.bpm} BPM, compasso ${e.bar+1}`}
-  const c=$('grid').children[e.beat];if(c){mark($('grid'),e.rest?null:c.lastChild.children[e.i],e.mute);if(!e.i&&e.lv&&(!e.rest||S.pulse)&&!(e.mute&&S.blind))c.firstChild.classList.add(e.mute?'off':'on')}}
+  const c=$('grid').children[e.beat];if(c){mark($('grid'),e.rest?null:c.lastChild.children[e.i],e.mute);if(!e.i&&e.lv&&!(e.mute&&S.blind))c.firstChild.classList.add(e.mute?'off':'on')}}
  requestAnimationFrame(draw)}
 function mark(root,el,mute){all('.on,.off',root).forEach(x=>x.classList.remove('on','off'));if(el&&!(mute&&S.blind))el.classList.add(mute?'off':'on')}
 const LV=['mudo','fraco','médio','forte'];
@@ -340,7 +357,7 @@ function grid(){const n=S.beats,c=n<=6?n:Math.ceil(n/2);$('grid').className=n>6?
  $('grid').innerHTML=Array.from({length:n},(_,b)=>{const l=S.acc[b],k=S.mix?S.bs[b]:shown,m=!S.mix?shownMask:on&&S.pAuto!=='off'&&live[b]||mask(k);return`<button class="beat" data-b="${b}" aria-label="Tempo ${b+1}: ${LV[l]}"><span class="lv l${l}"><i style="height:${[0,34,62,100][l]}%"></i><b>${LV[l]}</b></span><span class="ds"${S.ph?' hidden':k<2?S.mix?' style="visibility:hidden"':' hidden':''}>${Array.from({length:k},(_,i)=>`<i${m>>i&1?'':' class="r"'} style="left:${pos(k,i)*100}%"></i>`).join('')}</span></button>`}).join('');
  if(key!=null)$('grid').children[key]?.focus({preventScroll:true});
  $('poly').hidden=!S.polyOn;$('poly').innerHTML=Array.from({length:S.poly},(_,j)=>`<i style="left:${j/S.poly*100}%"></i>`).join('')}
-let bt=0;const setBeat=(b,n)=>{const x=[...S.bs];x[b]=clamp(n,1,8);return{bs:x}},pickSub=n=>S.mix?setBeat(bt,n):{sub:n};
+let bt=0;const setBeat=(b,n)=>{const x=[...S.bs];x[b]=clamp(n,1,9);return{bs:x}},pickSub=n=>S.mix?setBeat(bt,n):{sub:n};
 $('bts').onclick=e=>{const b=e.target.closest('button');if(b){bt=+b.dataset.b2;paint()}};
 $('swings').innerHTML=Object.entries(SW).map(([k,v])=>`<button data-v="${k}">${v[0]}</button>`).join('');$('swings').dataset.k='swing';
 all('.step').forEach(d=>{const n=d.previousElementSibling.textContent||'Notas da segunda voz';d.innerHTML=`<button data-d="-1">−</button><output></output><button data-d="1">+</button>`;d.firstChild.ariaLabel='Diminuir: '+n;d.lastChild.ariaLabel='Aumentar: '+n});
@@ -352,10 +369,13 @@ function paint(){
  all('[data-if]').forEach(e=>{const[,k,o,v]=e.dataset.if.match(/^(\w+)([=!]?)(\w*)$/);e.hidden=!(o==='='?String(S[k])===v:o==='!'?String(S[k])!==v:S[k])});
  bt=Math.min(bt,S.beats-1);if(S.mix)$('bts').innerHTML=Array.from({length:S.beats},(_,b)=>`<button data-b2="${b}" aria-pressed="${b===bt}" aria-label="Tempo ${b+1}: ${SUB[S.bs[b]]}"><small>${b+1}º</small>${S.bs[b]}</button>`).join('');
  const cn=S.mix?S.bs[bt]:S.sub,cm=mask(cn);$('one').hidden=S.auto;
- $('subT').textContent=S.mix?`Tempo ${bt+1}: ${SUBN[cn]}`:`Subdivisão: ${SUBN[cn]}`;$('subV').textContent=cn;$('subL').disabled=cn<2;$('subR').disabled=cn>7;
+ const nine=(id,f)=>$(id).innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}" aria-pressed="${f(n)}" aria-label="${n} ${SUBN[n]}">${n}</button>`).join('');
+ $('subT').textContent=S.mix?`Subdivisão do tempo ${bt+1}: ${SUBN[cn]}`:`Subdivisão: ${SUBN[cn]}`;nine('nums',n=>n===cn);nine('asubs',n=>S.subs.includes(n));
+ all('[data-t]').forEach(b=>b.ariaPressed=String(S[b.dataset.t]));all('[data-voz]').forEach(d=>d.classList.toggle('mute',!S[d.dataset.voz]));
+ $('more').querySelector('summary span').innerHTML='Mais opções<small>'+[S.mix&&'uma por tempo',S.auto&&'troca sozinha',S.pAuto!=='off'&&'permutações'].filter(Boolean).join(', ')+'</small>';
  $('cells').innerHTML=Array.from({length:cn},(_,i)=>`<button data-i="${i}" aria-pressed="${!!(cm>>i&1)}" aria-label="Nota ${i+1} de ${cn}"></button>`).join('');$('allOn').hidden=cm===ALL(cn);
- $('asubs').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" aria-pressed="${S.subs.includes(n)}" aria-label="${SUBN[n]}">${n}</button>`).join('');
- $('pulseRow').hidden=S.pAuto==='off'&&(S.auto?S.subs:used()).every(n=>mask(n)&1);
+
+
  $('chanceT').textContent=S.chance+'%';$('gingaT').textContent=S.ginga+'%';$('pctT').textContent=S.pct+'%';$('polyT').textContent=`${S.poly} notas contra ${S.beats} tempos`;
  const u=S.auto?S.subs:used(),ok=S.swing==='samba'?u.includes(4):u.some(x=>x%2===0);
  $('swingT').textContent=SW[S.swing][2]+(S.swing==='straight'||ok?'':S.swing==='samba'?' Só funciona com semicolcheias (4).':' Escolha uma subdivisão par (2, 4, 6 ou 8) para ouvir.');
@@ -366,7 +386,7 @@ function paint(){
 const set=o=>{Object.assign(S,o);if(o.mix){S.auto=false;S.bs=S.bs||Array(12).fill(S.sub)}if(o.auto)S.mix=false;paint();save()};
 const setBpm=v=>{v=clamp(Math.round(v)||S.bpm,20,300);if(on)base=v;set({bpm:v})};
 function presets(){$('list').replaceChildren(...[...mine.map((p,i)=>[p[0],p[1],i]),...BUILT].map(([n,c,i])=>{const d=document.createElement('div'),b=document.createElement('button');d.className='pre';b.className='go';b.textContent=n;
- b.onclick=()=>{const r=on;if(r)stop();S={...DEF,vol:S.vol,sound:S.sound,...copy(c)};fix(S);S.acc=[...S.acc];sel=0;past=[];paint();save();if(r)start();go('play')};d.append(b);
+ b.onclick=()=>{const r=on;if(r)stop();S={...DEF,vol:S.vol,sound:S.sound,clickVol:S.clickVol,subSound:S.subSound,subVol:S.subVol,phVol:S.phVol,...copy(c)};fix(S);S.acc=[...S.acc];sel=0;past=[];paint();save();if(r)start();go('play')};d.append(b);
  if(i!=null){const x=document.createElement('button');x.textContent='Apagar';x.ariaLabel='Apagar '+n;x.onclick=()=>{const[old]=mine.splice(i,1);write('ct.presets',mine);presets();paint();const u=document.createElement('button');u.textContent='Desfazer: '+n;u.onclick=()=>{mine.splice(i,0,old);write('ct.presets',mine);presets();paint()};$('list').prepend(u)};d.append(x)}return d}))}
 
 /* controles */
@@ -414,7 +434,7 @@ $('phUndo').onclick=()=>{const p=past.pop();if(p){sel=p[1];set({seq:p[0]})}};
 let pSel=0,drawn='';
 function perms(){const n=S.auto?(S.subs.includes(pSel)?pSel:pSel=S.subs.find(x=>x>1)||1):S.mix?S.bs[bt]:S.sub,m=mask(n),k=S.pN>n?0:S.pN;
  $('psubs').innerHTML=S.subs.map(x=>`<button data-n="${x}" aria-pressed="${x===n}">${x}</button>`).join('');
- $('pnone').hidden=n>1;$('pbox').hidden=n<2;if(n<2)return;
+ $('pnone').hidden=n>1;$('pbox').hidden=n<2;if(n<2||!$('pd').open)return;
  if(drawn!==n+'.'+k){drawn=n+'.'+k;
   $('pn').innerHTML=Array.from({length:n+1},(_,i)=>`<button data-c1="${i}" aria-pressed="${i===k}">${i||'Todas'}</button>`).join('');
   $('perms').innerHTML=combos(n,k).map(x=>`<button data-m="${x}" aria-label="Notas ${Array.from({length:n},(_,i)=>i+1).filter(i=>x>>(i-1)&1).join(', ')}">${Array.from({length:n},(_,i)=>`<i${x>>i&1?' class="y"':''}></i>`).join('')}</button>`).join('')}
@@ -448,7 +468,9 @@ let taps=[];$('tap').onpointerdown=()=>tap();$('tap').onkeydown=e=>{if(!e.repeat
 function tap(){const n=performance.now();if(taps.length&&n-taps[taps.length-1]>3100)taps=[];taps.push(n);taps=taps.slice(-6);if(taps.length>1)setBpm(60000*(taps.length-1)/(n-taps[0]))}
 $('grid').onclick=e=>{const b=e.target.closest('.beat')?.dataset.b;if(b==null)return;const a=[...S.acc];a[b]=(a[b]+3)%4;set({acc:a})};
 $('cells').onclick=e=>{const i=e.target.dataset.i;if(i!=null)setPat(mask(pNow())^1<<i)};$('allOn').onclick=()=>setPat(ALL(pNow()));
-$('subL').onclick=()=>set(pickSub(Math.max(1,pNow()-1)));$('subR').onclick=()=>set(pickSub(Math.min(8,pNow()+1)));
+$('nums').onclick=e=>{const n=+e.target.dataset.n;if(n)set(pickSub(n))};
+all('[data-t]').forEach(b=>b.onclick=()=>set({[b.dataset.t]:!S[b.dataset.t]}));
+$('pd').ontoggle=()=>perms();
 $('asubs').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;
  const L=S.subs.includes(n)?S.subs.filter(x=>x!==n):[...S.subs,n].sort((a,b)=>a-b);if(L.length)set({subs:L})};
 all('[data-k]').forEach(g=>g.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({[g.dataset.k]:v})}));
