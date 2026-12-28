@@ -223,7 +223,7 @@ const SAMBA=[0,.25,.46,.69],SAMBAV=[1,.55,.7,1.35];
 // barra de 0 a 100: 40 é o balanço de referência (SAMBA), 100 é 2,5 vezes isso
 const ginga=()=>S.ginga/40;
 const blk=(c,d=1)=>({n:c.length,d,c});
-const DEF={bpm:96,beats:4,acc:[3,2,2,2,2,2,2,2,2,2,2,2],sub:2,auto:false,subs:[2,3,4],order:'seq',every:2,swing:'straight',ginga:30,pct:62,pat:{},mix:false,bs:null,pAuto:'off',pN:0,pEvery:2,ph:false,clickOn:true,clickVol:100,subOn:true,subSound:'low',subVol:60,phVol:85,phSound:'block',seq:[blk([2,0,1,1]),blk([1,0,1,0]),blk([1,1,1]),blk([1])],mute:'random',unit:'beat',chance:25,grow:false,keep:true,blind:false,on:3,rest:1,polyOn:false,poly:3,train:false,inc:2,tEvery:4,goal:140,count:true,sound:'block',vol:80};
+const DEF={bpm:96,beats:4,acc:[3,2,2,2,2,2,2,2,2,2,2,2],sub:1,auto:false,subs:[2,3,4],order:'seq',every:2,swing:'straight',ginga:30,pct:62,pat:{},mix:false,bs:null,pAuto:'off',pN:0,pEvery:2,ph:false,clickOn:true,clickVol:100,subOn:true,subSound:'low',subVol:60,phVol:85,phSound:'block',seq:[blk([2,0,1,1]),blk([1,0,1,0]),blk([1,1,1]),blk([1])],mute:'off',unit:'beat',chance:25,grow:false,keep:true,blind:false,on:3,rest:1,polyOn:false,poly:3,train:false,inc:2,tEvery:4,goal:140,count:true,sound:'block',vol:80};
 const BUILT=[
 ['Um, dois, três, quatro por tempo',{bpm:65,mix:true,bs:[1,2,3,4,5,6,7,8,1,2,3,4],mute:'off'}],
 ['Frase: clave 3-2',{bpm:90,sub:1,mute:'off',ph:true,sound:'click',seq:[blk([2,0,0,1]),blk([0,0,1,0]),blk([0,0,1,0]),blk([1,0,0,0])]}],
@@ -245,6 +245,10 @@ const fix=o=>{if(o.phClick===false&&o.ph)o.clickOn=false;delete o.phClick;delete
   if(sq.some(x=>x.c.some(Boolean))){o.seq=sq.slice(0,24);o.phSound=o.kit==='drums'||!o.kit?'snare':'block'}
   for(const k of['phr','phSeen','phFrom','phBars','kit','phSub'])delete o[k]}
  return o};fix(S);
+// abre sempre limpo: só andamento, compasso, sons e frases escritas continuam. O que estava ligado fica em "Continuar de onde parei"
+const LIMPO={sub:1,pat:{},mix:false,auto:false,pAuto:'off',swing:'straight',ph:false,mute:'off',polyOn:false,train:false,clickOn:true,subOn:true};
+if(Object.keys(LIMPO).some(k=>JSON.stringify(S[k])!==JSON.stringify(LIMPO[k])))write('ct.last',S);
+let ultima=read('ct.last',null);S={...S,...copy(LIMPO)};write('ct.state',S);
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>write('ct.state',base==null?S:{...S,bpm:base}),200)};
 
 /* ritmo */
@@ -413,7 +417,7 @@ function paint(){
  if(!on)shown=S.auto?S.subs[0]:S.sub;if(!on||S.pAuto==='off')shownMask=!on&&S.pAuto!=='off'?combos(shown,Math.min(S.pN,shown))[0]:mask(shown);grid();if(out)out.gain.value=(S.vol/100)**2}
 const set=o=>{Object.assign(S,o);if(o.mix){S.auto=false;S.bs=S.bs||Array(12).fill(S.sub)}if(o.auto)S.mix=false;paint();save()};
 const setBpm=v=>{v=clamp(Math.round(v)||S.bpm,20,300);if(on)base=v;set({bpm:v})};
-function presets(){$('list').replaceChildren(...[...mine.map((p,i)=>[p[0],p[1],i]),...BUILT].map(([n,c,i])=>{const d=document.createElement('div'),b=document.createElement('button');d.className='pre';b.className='go';b.textContent=n;
+function presets(){$('list').replaceChildren(...[...(ultima?[['Continuar de onde parei',ultima]]:[]),...mine.map((p,i)=>[p[0],p[1],i]),...BUILT].map(([n,c,i])=>{const d=document.createElement('div'),b=document.createElement('button');d.className='pre';b.className='go';b.textContent=n;
  b.onclick=()=>{const r=on;if(r)stop();S={...DEF,vol:S.vol,sound:S.sound,clickVol:S.clickVol,subSound:S.subSound,subVol:S.subVol,phVol:S.phVol,...copy(c)};fix(S);S.acc=[...S.acc];sel=0;past=[];paint();save();if(r)start();go('play')};d.append(b);
  if(i!=null){const x=document.createElement('button');x.textContent='Apagar';x.ariaLabel='Apagar '+n;x.onclick=()=>{const[old]=mine.splice(i,1);write('ct.presets',mine);presets();paint();const u=document.createElement('button');u.textContent='Desfazer: '+n;u.onclick=()=>{mine.splice(i,0,old);write('ct.presets',mine);presets();paint()};$('list').prepend(u)};d.append(x)}return d}))}
 
