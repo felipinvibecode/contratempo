@@ -328,7 +328,7 @@ function draw(){
  if(!on)return;const now=ctx.currentTime-(ctx.outputLatency||0);
  while(vis.length&&vis[0].t<=now){const e=vis.shift();
   if(e.k==='count'){$('status').textContent='Contagem: '+(e.beat+1);all('.on,.off',$('grid')).forEach(x=>x.classList.remove('on','off'));$('grid').children[e.beat]?.firstChild.classList.add('on');continue}
-  if(e.k==='cell'){unlit();if(!(e.mute&&S.blind))$('seq').children[e.b]?.lastChild.children[e.i]?.classList.add('on');continue}
+  if(e.k==='cell'){unlit();if(!e.i)follow(e.b);if(!(e.mute&&S.blind))$('seq').children[e.b]?.lastChild.children[e.i]?.classList.add('on');continue}
   if(e.k==='poly'){mark($('poly'),$('poly').children[e.j],e.mute);continue}
   if(S.mix?S.pAuto!=='off'&&live[e.beat]!==e.mask:e.sub!==shown||e.mask!==shownMask){shown=e.sub;shownMask=e.mask;live[e.beat]=e.mask;grid()}
   if(!e.i){if(document.activeElement!==$('bpmIn'))$('bpmIn').value=e.bpm;knob(e.bpm);$('status').textContent=`${e.bpm} BPM, compasso ${e.bar+1}`}
@@ -394,6 +394,12 @@ function drawPhrase(){sel=clamp(sel,0,S.seq.length-1);const k=S.seq[sel],T=total
  $('bL').disabled=!sel;$('bR').disabled=sel===S.seq.length-1;$('bDel').disabled=S.seq.length<2;$('bDup').disabled=T+k.d>32||S.seq.length>23;$('phUndo').disabled=!past.length}
 // toda edição passa por aqui e pode ser desfeita
 const edit=(seq,x=sel)=>{if(seq.reduce((a,k)=>a+k.d,0)>32)return;past.push([S.seq,sel]);past=past.slice(-30);sel=x;set({seq,ph:true})},swapBlk=k=>edit(S.seq.map((b,i)=>i===sel?k:b));
+// a lista acompanha a música, mas espera 4 s depois de qualquer toque para não atrapalhar a edição
+let touched=-1e9;for(const t of['pointerdown','touchmove','wheel'])document.querySelector('main').addEventListener(t,()=>touched=performance.now(),{passive:true});
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+function follow(b){const el=$('seq').children[b];if(!el||view!=='rhythm'||tab.rhythm!=='phrase'||!$('sheet').hidden||performance.now()-touched<4000)return;
+ const m=document.querySelector('main'),top=m.getBoundingClientRect().top+$('v-rhythm').firstElementChild.offsetHeight+8,box=el.getBoundingClientRect();
+ if(box.top<top-2||box.bottom>m.getBoundingClientRect().bottom-4)m.scrollBy({top:box.top-top,behavior:calm.matches?'auto':'smooth'})}
 const sheet=v=>{$('sheet').hidden=!v;if(v)$('shX').focus({preventScroll:true})};
 $('seq').onclick=e=>{const d=e.target.dataset;if(d.b3!=null){sel=+d.b3;drawPhrase();sheet(true)}else if(d.i!=null){sel=+d.b;const k=copy(S.seq[sel]);k.c[d.i]=(k.c[d.i]+1)%3;swapBlk(k)}};
 $('add').onclick=()=>{edit([...S.seq,{...copy(S.seq[S.seq.length-1]),d:1}],S.seq.length);$('add').scrollIntoView({block:'nearest'})};
