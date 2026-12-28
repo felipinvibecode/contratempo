@@ -41,12 +41,12 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ds i.on{background:var(--hot);transform:scale(2)}.ds i.off{background:none;box-shadow:inset 0 0 0 1.5px var(--hot)}
 #poly{position:relative;height:20px;margin-top:4px}
 #poly i{position:absolute;top:3px;width:14px;height:14px;border-radius:4px;background:var(--dim)}
-#poly i.on{background:var(--hot)}#poly i.off{background:none;border:2px dashed var(--hot)}
+#poly i.r{background:none;box-shadow:inset 0 0 0 1.5px var(--edge)}#poly i.f{background:var(--strong)}#poly i.on{background:var(--hot)}#poly i.off{background:none;border:2px dashed var(--hot)}
 main{flex:1 1 0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 main section{padding-block:4px 24px}
 #v-play{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding-block:12px 8px}
-#now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
-#now button{padding:5px 2px;line-height:1.2;font-size:14px;min-height:48px;white-space:nowrap;overflow:hidden}#now small{display:block;font-size:13px;color:var(--dim)}
+#now{display:grid;grid-template-columns:minmax(0,1fr) 126px minmax(0,1fr);gap:6px;margin-top:8px}
+#now>button{padding:5px 4px;line-height:1.2;font-size:14px;min-height:48px;white-space:nowrap}#now>button span{display:block;overflow:hidden;text-overflow:ellipsis}#bt{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}#bt button{background:none;padding:0;font-size:24px;color:var(--hot);min-height:48px}#bt button:disabled{opacity:.3}#bt span{line-height:1}#bt b{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}#now small{display:block;font-size:13px;color:var(--dim)}
 #now button[aria-expanded=true]{background:var(--fill)}#now [aria-expanded=true] small{color:var(--ink)}
 .tabs{display:flex;position:sticky;top:0;background:var(--bg);z-index:1;border-bottom:1px solid var(--line);margin-bottom:12px}
 .tabs button{flex:1 1 auto;background:none;border-radius:0;padding:8px 4px;font-size:15px;color:var(--dim);border-bottom:3px solid transparent}
@@ -78,7 +78,7 @@ summary{min-height:52px;display:flex;align-items:center;justify-content:space-be
 .orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cores{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;margin-bottom:18px}.cores button{width:44px;height:44px;padding:0;border-radius:50%;background:none;display:grid;place-items:center}.cores i{width:30px;height:30px;border-radius:50%}.cores [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 .voz .chips,.rola{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.rola{margin-inline:0;padding-inline:0}.voz .chips::-webkit-scrollbar,.rola::-webkit-scrollbar{display:none}.voz .chips button,.rola button{flex:none}
-.tit{margin:8px 0 14px}
+.cab{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;background:var(--bg);margin-bottom:10px;padding-block:4px}.cab h2{margin:0}.cab button{padding:0;width:44px;border-radius:50%;display:grid;place-items:center;color:var(--hot)}.cab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #dial{position:relative;width:min(80vw,340px,max(230px,calc(100vh - 390px)));margin:auto}
 #dial svg{display:block;width:100%;touch-action:none;cursor:grab;border-radius:50%}
 #face{position:absolute;inset:0;display:grid;grid-template-columns:44px 112px 44px;align-items:center;justify-content:center;pointer-events:none}
@@ -96,6 +96,7 @@ p{margin:8px 0;color:var(--dim)}
 #allOn{background:none;color:var(--hot);padding:0 4px;flex:none}
 .cells{display:flex;gap:4px}.cells button{flex:1;padding:0;min-width:0;height:64px;border-radius:8px;background:var(--cell);box-shadow:inset 0 0 0 1px var(--cellb)}
 .cells button[aria-pressed=true]{background:var(--fill);box-shadow:none}
+#pbeats{margin-bottom:4px}#pbeats i{flex:1;height:30px;border-radius:8px;background:var(--cell);color:var(--dim);font-style:normal;font-size:14px;display:grid;place-items:center}#pbeats i.on{background:var(--hot);color:var(--bg)}#pcells{margin-top:0}#pcells button{height:64px}#pcells .off,#pbeats .off{outline:2px dashed var(--hot);outline-offset:-2px}#pswap{background:none;color:var(--hot);padding:0 4px;flex:none}#pswap:disabled{opacity:.35}
 .row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px}.row>span,.row>label{flex:1}
 :is(.step,.stepx){display:flex;align-items:center;gap:4px}:is(.step,.stepx) button{padding:0;font-size:20px}:is(.step,.stepx) output{min-width:46px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:44px;accent-color:var(--range);margin:0}
@@ -111,7 +112,7 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 #play{width:72px;height:72px;border-radius:50%;padding:0;justify-self:end;background:var(--fill);color:var(--ink);display:grid;place-items:center}
 #play svg{width:30px;height:30px;fill:currentColor}
 </style></head><body>
-<header><h1>Contratempo</h1><div id="grid"></div><div id="poly" hidden></div><nav id="now" aria-label="Menus"><button data-go="rhythm" aria-expanded="false"><small>Ritmo</small><span id="n-rhythm"></span></button><button data-go="train" aria-expanded="false"><small>Treino</small><span id="n-train"></span></button></nav></header>
+<header><h1>Contratempo</h1><div id="grid"></div><div id="poly" hidden></div><nav id="now" aria-label="Menus"><button data-go="rhythm" aria-expanded="false"><small>Ritmo</small><span id="n-rhythm"></span></button><div id="bt" role="group" aria-label="Tempos por compasso"><button data-d="-1" aria-label="Menos um tempo">−</button><span aria-live="polite"><b></b><small></small></span><button data-d="1" aria-label="Mais um tempo">+</button></div><button data-go="train" aria-expanded="false"><small>Treino</small><span id="n-train"></span></button></nav></header>
 <main>
 <section id="v-play">
 <div id="dial"><svg id="ring" viewBox="0 0 300 300" role="slider" tabindex="0" aria-label="Andamento. Gire para mudar o BPM" aria-valuemin="20" aria-valuemax="300"><circle cx="150" cy="150" r="134" fill="var(--dialbg)" stroke="var(--ring)" stroke-width="3"/><g id="ticks" stroke="var(--tick)" stroke-width="2" stroke-linecap="round"></g><circle id="knob" cx="150" cy="16" r="13" fill="var(--knob)"/></svg>
@@ -119,9 +120,8 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <button class="orb" data-go="sound" aria-label="Configurações de som"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
 <button class="orb dir" data-go="presets" aria-label="Presets"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
 </section>
-<section id="v-rhythm" hidden><div class="tabs"><button data-tab="beats">Compasso</button><button data-tab="phrase">Frase</button><button data-tab="swing">Swing</button></div>
+<section id="v-rhythm" hidden><div class="tabs"><button data-tab="beats">Compasso</button><button data-tab="phrase">Frase</button><button data-tab="poly">Polirritmo</button><button data-tab="swing">Swing</button></div>
 <div id="t-beats" hidden>
-<div class="row"><span>Tempos por compasso</span><div class="step" data-s="beats" data-min="1" data-max="12"></div></div>
 <div data-if="mix" id="bts"></div>
 <div id="one"><p id="subT"></p><div id="nums" class="nine"></div>
 <div id="cells" class="cells"></div>
@@ -150,7 +150,17 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <div id="seq"></div><button id="add">+ Tempo</button>
 <p>Nos quadros: um toque liga a nota, dois deixam forte, três apagam.</p>
 <div class="row"><label for="phClick">Click junto</label><input id="phClick" type="checkbox" data-c="clickOn"></div>
-<p>Som da frase:</p><div class="chips rola" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button></div>
+<p>Som da frase:</p><div class="chips rola" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="claveR">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aroR">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganzaR">Ganzá</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button><button data-v="clave">Clave digital</button><button data-v="aro">Aro digital</button><button data-v="ganza">Ganzá digital</button></div>
+</div>
+<div id="t-poly" hidden>
+<div class="row"><label for="polyOn">Tocar o polirritmo</label><input id="polyOn" type="checkbox" data-c="polyOn"></div>
+<p id="polyT"></p><div id="pnums" class="nine"></div>
+<div id="pbeats" class="cells" aria-hidden="true"></div><div id="pcells" class="cells cl"></div>
+<div class="lh"><p>Toque numa nota para deixar forte ou apagar.</p><button id="pswap">Inverter</button></div>
+<p class="sub">Espalhar as notas em:</p><div class="chips" data-k="polySpan"><button data-v="bar">1 compasso</button><button data-v="two">2 compassos</button><button data-v="beats">Outro</button></div>
+<div class="row" data-if="polySpan=beats"><span>Quantos tempos</span><div class="step" data-s="polyD" data-min="1" data-max="16"></div></div>
+<div class="row sub"><span>Tocar junto</span><div class="chips"><button data-t="clickOn">Click</button><button data-t="subOn">Subdivisão</button></div></div>
+<p>Som da segunda voz:</p><div class="chips rola" data-k="polySound"><button data-v="mid">Wood médio</button><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="claveR">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aroR">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganzaR">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button><button data-v="clave">Clave digital</button><button data-v="aro">Aro digital</button><button data-v="ganza">Ganzá digital</button></div>
 </div>
 <div id="t-swing" hidden>
 <div id="swings" class="chips"></div><p id="swingT"></p>
@@ -158,7 +168,7 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <div data-if="swing=custom"><label for="pct">Posição da nota fraca: <b id="pctT"></b></label><input id="pct" type="range" min="50" max="75" data-r="pct"></div>
 </div>
 </section>
-<section id="v-train" hidden><div class="tabs"><button data-tab="mute">Silêncio</button><button data-tab="poly">Polirritmo</button><button data-tab="speed">Velocidade</button></div>
+<section id="v-train" hidden><div class="tabs"><button data-tab="mute">Silêncio</button><button data-tab="speed">Velocidade</button></div>
 <div id="t-mute" hidden>
 <div class="chips" data-k="mute"><button data-v="off">Desligado</button><button data-v="random">Aleatório</button><button data-v="cycle">Em ciclo</button></div>
 <div class="sub" data-if="mute=random"><p>O que some</p><div class="chips" data-k="unit"><button data-v="note">Nota</button><button data-v="beat">Tempo</button><button data-v="bar">Compasso</button></div>
@@ -171,12 +181,6 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <div class="row"><label for="keep">Sempre tocar o tempo 1</label><input id="keep" type="checkbox" data-c="keep"></div>
 <div class="row"><label for="blind">Esconder também na tela</label><input id="blind" type="checkbox" data-c="blind"></div></div>
 </div>
-<div id="t-poly" hidden>
-<div class="row"><label for="polyOn">Segunda voz no compasso</label><input id="polyOn" type="checkbox" data-c="polyOn"></div>
-<div class="row" data-if="polyOn"><span id="polyT"></span><div class="step" data-s="poly" data-min="2" data-max="16"></div></div>
-<div class="row" data-if="polyOn"><span>Tempos por compasso</span><div class="step" data-s="beats" data-min="1" data-max="12"></div></div>
-<p>A segunda voz divide o compasso inteiro em partes iguais, por cima dos tempos. Ela aparece como quadradinhos abaixo dos blocos.</p>
-</div>
 <div id="t-speed" hidden>
 <div class="row"><label for="train">Mudar o BPM sozinho</label><input id="train" type="checkbox" data-c="train"></div>
 <div data-if="train"><div class="row"><span>Mudar quantos BPM</span><div class="step" data-s="inc" data-min="1" data-max="20"></div></div>
@@ -185,22 +189,25 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <p>Ao parar, o BPM volta para o valor inicial.</p></div>
 </div>
 </section>
-<section id="v-sound" hidden><h2 class="tit">Configurações</h2>
+<section id="v-sound" hidden><div class="cab"><h2>Configurações</h2><button data-go="play" aria-label="Fechar Configurações"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="cores" class="cores" role="group" aria-label="Cor do app"><button data-cor="roxo" aria-label="Roxo"><i style="background:#7d45d1"></i></button><button data-cor="azul" aria-label="Azul"><i style="background:#0166db"></i></button><button data-cor="verde" aria-label="Verde"><i style="background:#018241"></i></button><button data-cor="ambar" aria-label="Âmbar"><i style="background:#965f04"></i></button><button data-cor="vermelho" aria-label="Vermelho"><i style="background:#c81927"></i></button><button data-cor="rosa" aria-label="Rosa"><i style="background:#be1b72"></i></button><button data-cor="cinza" aria-label="Cinza"><i style="background:#6c6b73"></i></button></div>
 <div class="voz" data-voz="clickOn"><div class="row"><label for="v-click-on"><b>Click</b></label><input id="v-click-on" type="checkbox" data-c="clickOn"></div>
-<div class="chips" data-k="sound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
+<div class="chips" data-k="sound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="claveR">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aroR">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganzaR">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button><button data-v="clave">Clave digital</button><button data-v="aro">Aro digital</button><button data-v="ganza">Ganzá digital</button></div>
 <input id="v-click-vol" type="range" min="0" max="100" data-r="clickVol" aria-label="Volume: Click"></div>
 <div class="voz" data-voz="subOn"><div class="row"><label for="v-sub-on"><b>Subdivisão</b></label><input id="v-sub-on" type="checkbox" data-c="subOn"></div>
-<div class="chips" data-k="subSound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button></div>
+<div class="chips" data-k="subSound"><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="claveR">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aroR">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganzaR">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button><button data-v="clave">Clave digital</button><button data-v="aro">Aro digital</button><button data-v="ganza">Ganzá digital</button></div>
 <input id="v-sub-vol" type="range" min="0" max="100" data-r="subVol" aria-label="Volume: Subdivisão"></div>
 <div class="voz" data-voz="ph"><div class="row"><label for="v-ph-on"><b>Frase</b></label><input id="v-ph-on" type="checkbox" data-c="ph"></div>
-<div class="chips rola" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="clave">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aro">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganza">Ganzá</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button></div>
+<div class="chips rola" data-k="phSound"><button data-v="block">Woodblock</button><button data-v="claveR">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aroR">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganzaR">Ganzá</button><button data-v="snare">Caixa</button><button data-v="hat">Chimbal</button><button data-v="kick">Bumbo</button><button data-v="clave">Clave digital</button><button data-v="aro">Aro digital</button><button data-v="ganza">Ganzá digital</button></div>
 <input id="v-ph-vol" type="range" min="0" max="100" data-r="phVol" aria-label="Volume: Frase"></div>
+<div class="voz" data-voz="polyOn"><div class="row"><label for="v-poly-on"><b>Polirritmo</b></label><input id="v-poly-on" type="checkbox" data-c="polyOn"></div>
+<div class="chips" data-k="polySound"><button data-v="mid">Wood médio</button><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="claveR">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aroR">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganzaR">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button><button data-v="clave">Clave digital</button><button data-v="aro">Aro digital</button><button data-v="ganza">Ganzá digital</button></div>
+<input id="v-poly-vol" type="range" min="0" max="100" data-r="polyVol" aria-label="Volume: Polirritmo"></div>
 <p>Quando a frase toca, ela entra no lugar da subdivisão.</p>
 <label for="vol" class="sub" style="display:block">Volume geral</label><input id="vol" type="range" min="0" max="100" data-r="vol">
 <div class="row"><label for="count">Contagem antes de começar</label><input id="count" type="checkbox" data-c="count"></div>
 </section>
-<section id="v-presets" hidden><h2 class="tit">Presets</h2>
+<section id="v-presets" hidden><div class="cab"><h2>Presets</h2><button data-go="play" aria-label="Fechar Presets"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <form id="save"><input id="name" maxlength="40" placeholder="Nome do preset" aria-label="Nome do preset"><button>Salvar</button></form><div id="list"></div><p id="note">Os presets ficam guardados só neste aparelho.</p>
 </section>
 </main>
@@ -223,7 +230,7 @@ const SAMBA=[0,.25,.46,.69],SAMBAV=[1,.55,.7,1.35];
 // barra de 0 a 100: 40 é o balanço de referência (SAMBA), 100 é 2,5 vezes isso
 const ginga=()=>S.ginga/40;
 const blk=(c,d=1)=>({n:c.length,d,c});
-const DEF={bpm:96,beats:4,acc:[3,2,2,2,2,2,2,2,2,2,2,2],sub:1,auto:false,subs:[2,3,4],order:'seq',every:2,swing:'straight',ginga:30,pct:62,pat:{},mix:false,bs:null,pAuto:'off',pN:0,pEvery:2,ph:false,clickOn:true,clickVol:100,subOn:true,subSound:'low',subVol:60,phVol:85,phSound:'block',seq:[blk([2,0,1,1]),blk([1,0,1,0]),blk([1,1,1]),blk([1])],mute:'off',unit:'beat',chance:25,grow:false,keep:true,blind:false,on:3,rest:1,polyOn:false,poly:3,train:false,inc:2,tEvery:4,goal:140,count:true,sound:'block',vol:80};
+const DEF={bpm:96,beats:4,acc:[3,2,2,2,2,2,2,2,2,2,2,2],sub:1,auto:false,subs:[2,3,4],order:'seq',every:2,swing:'straight',ginga:30,pct:62,pat:{},mix:false,bs:null,pAuto:'off',pN:0,pEvery:2,ph:false,clickOn:true,clickVol:100,subOn:true,subSound:'low',subVol:60,phVol:85,phSound:'block',seq:[blk([2,0,1,1]),blk([1,0,1,0]),blk([1,1,1]),blk([1])],mute:'off',unit:'beat',chance:25,grow:false,keep:true,blind:false,on:3,rest:1,polyOn:false,poly:3,polyPat:{},polySpan:'bar',polyD:3,polySound:'mid',polyVol:100,train:false,inc:2,tEvery:4,goal:140,count:true,sound:'block',vol:80};
 const BUILT=[
 ['Um, dois, três, quatro por tempo',{bpm:65,mix:true,bs:[1,2,3,4,5,6,7,8,1,2,3,4],mute:'off'}],
 ['Frase: clave 3-2',{bpm:90,sub:1,mute:'off',ph:true,sound:'click',seq:[blk([2,0,0,1]),blk([0,0,1,0]),blk([0,0,1,0]),blk([1,0,0,0])]}],
@@ -286,6 +293,11 @@ let S_eff=0;
 const total=()=>S.seq.reduce((a,k)=>a+k.d,0);
 // posição da nota i dentro do bloco, em tempos; o swing só entra quando as notas se dividem igualmente pelos tempos
 const cellAt=(k,i)=>{const per=k.n/k.d;return Number.isInteger(per)?Math.floor(i/per)+pos(per,i%per):i*k.d/k.n};
+// polirritmo: polyLen() tempos divididos em S.poly notas; polyAt diz em que tempo desse ciclo estamos
+const polyLen=()=>S.polySpan==='bar'?S.beats:S.polySpan==='two'?S.beats*2:S.polyD;
+const polyPat=()=>S.polyPat[S.poly]||Array(S.poly).fill(1);
+const polyHits=x=>{const D=polyLen(),L=[];for(let j=0;j<S.poly;j++){const t=j*D/S.poly;if(Math.floor(t+1e-9)===x)L.push([j,Math.max(0,t-x)])}return L};
+const polyAt=()=>(S.polySpan==='bar'?beat:S.polySpan==='two'?(bar%2)*S.beats+beat:gb)%polyLen();
 function plan(){
  if(beat>=S.beats){beat=0;bar++}
  if(beat===0)newBar();
@@ -296,9 +308,8 @@ function plan(){
  const m=()=>bm||(S.mute==='random'&&S.unit==='note'&&hit(S_eff));
  q=[];
  for(let i=0;i<active;i++){const first=!beat&&!i;
-  q.push({p:pos(active,i),k:'note',beat,i,sub:active,mask:aMask,rest:!(aMask>>i&1),part:aMask!==ALL(active),bar,bpm:S.bpm,lv:i?0:S.acc[beat],mute:first&&S.keep?false:m()})}
- if(S.polyOn)for(let j=0;j<S.poly;j++){const x=j*S.beats/S.poly;
-  if(Math.floor(x+1e-9)===beat)q.push({p:Math.max(0,x-beat),k:'poly',j,mute:!j&&S.keep?false:m()})}
+  q.push({p:pos(active,i),k:'note',beat,i,sub:active,mask:aMask,rest:!(aMask>>i&1),part:aMask!==ALL(active),bar,bpm:S.bpm,lv:i?0:S.acc[beat],px:polyAt(),mute:first&&S.keep?false:m()})}
+ if(S.polyOn){const pt=polyPat();for(const[j,p]of polyHits(polyAt()))q.push({p,k:'poly',beat,j,a:pt[j],mute:!beat&&!p&&S.keep?false:m()})}
  if(S.ph){const x=gb%total();let st=0;S.seq.forEach((k,b)=>{if(x<st+k.d&&x>=st)k.c.forEach((a,i)=>{const t=st+cellAt(k,i);if(Math.floor(t+1e-9)===x)q.push({p:Math.max(0,t-x),k:'cell',b,i,a,mute:m()})});st+=k.d})}
  q.sort((a,b)=>a.p-b.p);q.push({p:1,k:'end'})
 }
@@ -312,7 +323,7 @@ function tick(){
   if(e.k==='end'){curP=0;beat++;if(bar>=0)gb++;continue}
   if(e.k==='cell'&&e.a&&!e.mute)drum(e,Math.max(cur,ctx.currentTime));
   const at=Math.max(cur,ctx.currentTime);
-  if(!e.mute&&(e.k==='count'||e.k==='poly'||(e.k==='note'&&!e.i&&e.lv&&S.clickOn)))sound(e,at);
+  if(!e.mute&&(e.k==='count'||(e.k==='poly'&&e.a)||(e.k==='note'&&!e.i&&e.lv&&S.clickOn)))sound(e,at);
   // com uma nota só por tempo, a subdivisão repetiria o click: só soa se ele estiver desligado
   if(!e.mute&&e.k==='note'&&!S.ph&&S.subOn&&!e.rest&&(e.sub>1||!S.clickOn))sound({...e,k:'sub'},at);
   e.t=cur;vis.push(e)
@@ -327,7 +338,7 @@ const TAU=6.28318,NOVOS={
  aro:[.09,(t,w,h)=>Math.sin(TAU*1720*t)*Math.exp(-t/.009)+.6*Math.sin(TAU*480*t)*Math.exp(-t/.013)+.4*h*Math.exp(-t/.003),1.5],
  ganza:[.11,(t,w,h)=>h*(t<.016?(t/.016)**2:Math.exp(-(t-.016)/.02)),1.5]};
 // gravações reais (VCSL, domínio público): [forte, normal, volume do forte, volume do normal], ajustados por medição
-const GRAVADOS={agogo:['agogo-agudo','agogo-grave',1.4,1],tamb:['tamborim-forte','tamborim',1.6,1.7],bongo:['bongo-forte','bongo',1.4,1.45]},arquivos={},gravado={};
+const GRAVADOS={agogo:['agogo-agudo','agogo-grave',1.4,1],tamb:['tamborim-forte','tamborim',1.6,1.7],bongo:['bongo-forte','bongo',1.4,1.45],claveR:['clave-forte','clave',1.25,1.7],aroR:['aro-forte','aro',1.45,1.25],ganzaR:['ganza-forte','ganza',1.13,1.14]},arquivos={},gravado={};
 for(const[a,b]of Object.values(GRAVADOS))for(const n of[a,b])arquivos[n]=fetch(`sons/${n}.wav`).then(x=>x.ok?x.arrayBuffer():null).catch(()=>null);
 const decodifica=()=>Promise.all(Object.entries(arquivos).map(async([n,p])=>{const b=await p;if(b&&!gravado[n])gravado[n]=await new Promise((ok,no)=>ctx.decodeAudioData(b.slice(0),ok,no)).catch(()=>null)}));
 let extra={};
@@ -338,14 +349,14 @@ const makeKit=()=>[synth(.09,(t,w,h)=>h*Math.exp(-t/.018)),
  synth(.2,(t,w,h)=>(.6*w+.3*h)*Math.exp(-t/.045)+.8*Math.sin(6.28318*190*t)*Math.exp(-t/.03)),
  synth(.3,(t,w)=>Math.tanh(1.8*Math.sin(6.28318*(55*t+7*(1-Math.exp(-t/.03)))))*Math.exp(-t/.085)+.25*w*Math.exp(-t/.003))];
 function sound(e,t){
- const isSub=e.k==='sub',poly=e.k==='poly',lv=isSub?1:poly?2:e.lv,g=ctx.createGain(),dyn=isSub&&S.swing==='samba'&&e.sub===4?1+(SAMBAV[e.i]-1)*Math.min(ginga(),1.6):1;
- const v=(isSub?.9:[0,.32,.6,1][lv])*((isSub?S.subVol:poly?100:S.clickVol)/100)**2;if(v<=0)return;
- const kind=isSub?S.subSound:S.sound;if((NOVOS[kind]||GRAVADOS[kind])&&!poly)return hit1(kind,t,v*dyn,lv===3);
- const f=poly?620:[1000,1000,1250,1750][lv],len={block:.16,low:.16,click:.025,beep:.09,hat:lv===3?.12:.05}[kind]||.09;
+ const isSub=e.k==='sub',poly=e.k==='poly',lv=isSub?1:poly?e.a>1?3:2:e.lv,g=ctx.createGain(),dyn=isSub&&S.swing==='samba'&&e.sub===4?1+(SAMBAV[e.i]-1)*Math.min(ginga(),1.6):1;
+ const v=(isSub?.9:[0,.32,.6,1][lv])*((isSub?S.subVol:poly?S.polyVol:S.clickVol)/100)**2;if(v<=0)return;
+ const kind=isSub?S.subSound:poly?S.polySound:S.sound;if(NOVOS[kind]||GRAVADOS[kind])return hit1(kind,t,v*dyn,lv===3);
+ const f=[1000,1000,1250,1750][lv],len={block:.16,low:.16,mid:.16,click:.025,beep:.09,hat:lv===3?.12:.05}[kind]||.09;
  let s;g.connect(out);
- if(kind==='block'||kind==='low'){g.gain.value=v*dyn;s=ctx.createBufferSource();s.buffer=blocks[poly?2:kind==='low'?3:lv===3?1:0];s.connect(g);s.start(t);return}
+ if(kind==='block'||kind==='low'||kind==='mid'){g.gain.value=v*dyn;s=ctx.createBufferSource();s.buffer=blocks[kind==='mid'?2:kind==='low'?3:lv===3?1:0];s.connect(g);s.start(t);return}
  g.gain.setValueAtTime(v*.8*dyn,t);g.gain.exponentialRampToValueAtTime(.0005,t+len);
- if(kind==='hat'&&!poly){s=ctx.createBufferSource();s.buffer=noise;const h=ctx.createBiquadFilter();h.type='highpass';h.frequency.value=lv===3?5500:8000;s.connect(h).connect(g)}
+ if(kind==='hat'){s=ctx.createBufferSource();s.buffer=noise;const h=ctx.createBiquadFilter();h.type='highpass';h.frequency.value=lv===3?5500:8000;s.connect(h).connect(g)}
  else{s=ctx.createOscillator();s.type=kind==='click'?'square':'sine';s.frequency.setValueAtTime(f,t);s.connect(g)}
  s.start(t);s.stop(t+len+.01)}
 // woodblock: ressonâncias de madeira oca (frequência, volume, duração) e um toque curto de baqueta
@@ -363,15 +374,17 @@ function boot1(){
 }
 // parado, tocar num som mostra como ele é: forte, normal, normal
 let prova=0;async function amostra(k){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}boot1();try{await ctx.resume();await decodifica()}catch{return}if(on||performance.now()-prova<120)return;prova=performance.now();const t=ctx.currentTime+.05;
- [0,.28,.56].forEach((d,i)=>k==='phSound'?drum({a:i?1:2},t+d):sound(k==='sound'?{k:'click',lv:i?2:3}:{k:'sub',i:0,sub:2},t+d))}
+ [0,.28,.56].forEach((d,i)=>k==='phSound'?drum({a:i?1:2},t+d):sound(k==='sound'?{k:'click',lv:i?2:3}:k==='polySound'?{k:'poly',a:i?1:2}:{k:'sub',i:0,sub:2},t+d))}
 async function start(){
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
  boot1();
  try{await ctx.resume()}catch{$('status').textContent='Som bloqueado, toque de novo';return}
- gb=0;bar=S.count?-1:0;beat=0;q=[];vis=[];seqI=0;pI=0;aSub=0;live=[];active=S.auto?0:S.sub;curP=0;cur=ctx.currentTime+.1;base=S.bpm;on=true;
+ // espera as gravações ficarem prontas (só na primeira vez), sem travar se a internet estiver ruim
+ await Promise.race([decodifica(),new Promise(r=>setTimeout(r,800))]);if(on)return;
+ gb=0;bar=S.count?-1:0;beat=0;q=[];vis=[];seqI=0;pI=0;aSub=0;polyT0=0;polyRow();live=[];active=S.auto?0:S.sub;curP=0;cur=ctx.currentTime+.1;base=S.bpm;on=true;
  icon();tick();requestAnimationFrame(draw);
  try{lock=await navigator.wakeLock?.request('screen');if(!on)lock?.release()}catch{}}
-function stop(){on=false;unlit();q=[];vis=[];if(base!=null)S.bpm=base;base=null;shown=S.auto?S.subs[0]:S.sub;icon();lock?.release?.().catch(()=>{});lock=null;paint()}
+function stop(){on=false;polyT0=0;unlit();q=[];vis=[];if(base!=null)S.bpm=base;base=null;shown=S.auto?S.subs[0]:S.sub;icon();lock?.release?.().catch(()=>{});lock=null;paint()}
 document.addEventListener('visibilitychange',async()=>{if(on&&!document.hidden){ctx.resume();try{lock=await navigator.wakeLock?.request('screen')}catch{}}});
 
 /* tela */
@@ -380,9 +393,10 @@ function draw(){
  while(vis.length&&vis[0].t<=now){const e=vis.shift();
   if(e.k==='count'){$('status').textContent='Contagem: '+(e.beat+1);all('.on,.off',$('grid')).forEach(x=>x.classList.remove('on','off'));$('grid').children[e.beat]?.firstChild.classList.add('on');continue}
   if(e.k==='cell'){unlit();if(!e.i)follow(e.b);if(!(e.mute&&S.blind))$('seq').children[e.b]?.lastChild.children[e.i]?.classList.add('on');continue}
-  if(e.k==='poly'){mark($('poly'),$('poly').children[e.j],e.mute);continue}
+  if(e.k==='poly'){const h=!!e.a;mark($('poly'),h&&$('poly').querySelector(`[data-h="${e.beat}-${e.j}"]`),e.mute);mark($('pcells'),h&&$('pcells').children[e.j],e.mute);continue}
   if(S.mix?S.pAuto!=='off'&&live[e.beat]!==e.mask:e.sub!==shown||e.mask!==shownMask){shown=e.sub;shownMask=e.mask;live[e.beat]=e.mask;grid()}
-  if(!e.i){if(document.activeElement!==$('bpmIn'))$('bpmIn').value=e.bpm;knob(e.bpm);$('status').textContent=`${e.bpm} BPM, compasso ${e.bar+1}`}
+  if(!e.i){if(S.polyOn){if(!e.beat&&e.px!==polyT0){polyT0=e.px;polyRow()}mark($('pbeats'),$('pbeats').children[e.px],e.mute)}
+   if(document.activeElement!==$('bpmIn'))$('bpmIn').value=e.bpm;knob(e.bpm);$('status').textContent=`${e.bpm} BPM, compasso ${e.bar+1}`}
   const c=$('grid').children[e.beat];if(c){mark($('grid'),e.rest?null:c.lastChild.children[e.i],e.mute);if(!e.i&&e.lv&&!(e.mute&&S.blind))c.firstChild.classList.add(e.mute?'off':'on')}}
  requestAnimationFrame(draw)}
 function mark(root,el,mute){all('.on,.off',root).forEach(x=>x.classList.remove('on','off'));if(el&&!(mute&&S.blind))el.classList.add(mute?'off':'on')}
@@ -392,37 +406,47 @@ function grid(){const n=S.beats,c=n<=6?n:Math.ceil(n/2);$('grid').className=n>6?
  const key=document.activeElement?.dataset?.b;
  $('grid').innerHTML=Array.from({length:n},(_,b)=>{const l=S.acc[b],k=S.mix?S.bs[b]:shown,m=!S.mix?shownMask:on&&S.pAuto!=='off'&&live[b]||mask(k);return`<button class="beat" data-b="${b}" aria-label="Tempo ${b+1}: ${LV[l]}"><span class="lv l${l}"><i style="height:${[0,34,62,100][l]}%"></i><b>${LV[l]}</b></span><span class="ds"${S.ph?' hidden':k<2?S.mix?' style="visibility:hidden"':' hidden':''}>${Array.from({length:k},(_,i)=>`<i${m>>i&1?'':' class="r"'} style="left:${pos(k,i)*100}%"></i>`).join('')}</span></button>`}).join('');
  if(key!=null)$('grid').children[key]?.focus({preventScroll:true});
- $('poly').hidden=!S.polyOn;$('poly').innerHTML=Array.from({length:S.poly},(_,j)=>`<i style="left:${j/S.poly*100}%"></i>`).join('')}
+ polyRow()}
+// quadradinhos do compasso atual; em ciclos que não são de 1 compasso eles mudam de lugar a cada volta
+let polyT0=0;function polyRow(){$('poly').hidden=!S.polyOn;const D=polyLen(),pt=polyPat();
+ $('poly').innerHTML=Array.from({length:S.beats},(_,b)=>polyHits((polyT0+b)%D).map(([j,p])=>`<i data-h="${b}-${j}" class="${['r','','f'][pt[j]]}" style="left:${(b+p)/S.beats*100}%"></i>`).join('')).join('')}
 let bt=0;const setBeat=(b,n)=>{const x=[...S.bs];x[b]=clamp(n,1,9);return{bs:x}},pickSub=n=>S.mix?setBeat(bt,n):{sub:n};
 $('bts').onclick=e=>{const b=e.target.closest('button');if(b){bt=+b.dataset.b2;paint()}};
 $('swings').innerHTML=Object.entries(SW).map(([k,v])=>`<button data-v="${k}">${v[0]}</button>`).join('');$('swings').dataset.k='swing';
 all('.step').forEach(d=>{const n=d.previousElementSibling.textContent||'Notas da segunda voz';d.innerHTML=`<button data-d="-1">−</button><output></output><button data-d="1">+</button>`;d.firstChild.ariaLabel='Diminuir: '+n;d.lastChild.ariaLabel='Aumentar: '+n});
-function paint(){
+let nine;function paint(){
  if(document.activeElement!==$('bpmIn'))$('bpmIn').value=S.bpm;knob(S.bpm);if(!on)$('status').textContent=S.bpm+' BPM';
  all('[data-k]').forEach(g=>all('button',g).forEach(b=>b.ariaPressed=String(S[g.dataset.k]===b.dataset.v)));
  all('[data-c]').forEach(e=>e.checked=S[e.dataset.c]);all('[data-r]').forEach(e=>e.value=S[e.dataset.r]);
  all('.step').forEach(d=>d.children[1].textContent=S[d.dataset.s]);
  all('[data-if]').forEach(e=>{const[,k,o,v]=e.dataset.if.match(/^(\w+)([=!]?)(\w*)$/);e.hidden=!(o==='='?String(S[k])===v:o==='!'?String(S[k])!==v:S[k])});
+ {const[m,n,p]=$('bt').children;n.firstChild.textContent=S.beats;n.lastChild.textContent=S.beats>1?'tempos':'tempo';m.disabled=S.beats<2;p.disabled=S.beats>11}
  bt=Math.min(bt,S.beats-1);if(S.mix)$('bts').innerHTML=Array.from({length:S.beats},(_,b)=>`<button data-b2="${b}" aria-pressed="${b===bt}" aria-label="Tempo ${b+1}: ${SUB[S.bs[b]]}"><small>${b+1}º</small>${S.bs[b]}</button>`).join('');
  const cn=S.mix?S.bs[bt]:S.sub,cm=mask(cn);$('one').hidden=S.auto;
- const nine=(id,f)=>$(id).innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}" aria-pressed="${f(n)}" aria-label="${n} ${SUBN[n]}">${n}</button>`).join('');
+ nine=(id,f)=>$(id).innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}" aria-pressed="${f(n)}" aria-label="${n} ${SUBN[n]}">${n}</button>`).join('');
  $('subT').textContent=S.mix?`Subdivisão do tempo ${bt+1}: ${SUBN[cn]}`:`Subdivisão: ${SUBN[cn]}`;nine('nums',n=>n===cn);nine('asubs',n=>S.subs.includes(n));
  all('[data-t]').forEach(b=>b.ariaPressed=String(S[b.dataset.t]));all('[data-voz]').forEach(d=>d.classList.toggle('mute',!S[d.dataset.voz]));
  $('more').querySelector('summary span').innerHTML='Mais opções<small>'+[S.mix&&'uma por tempo',S.auto&&'troca sozinha',S.pAuto!=='off'&&'permutações'].filter(Boolean).join(', ')+'</small>';
  $('cells').innerHTML=Array.from({length:cn},(_,i)=>`<button data-i="${i}" aria-pressed="${!!(cm>>i&1)}" aria-label="Nota ${i+1} de ${cn}"></button>`).join('');$('allOn').hidden=cm===ALL(cn);
 
 
- $('chanceT').textContent=S.chance+'%';$('gingaT').textContent=S.ginga+'%';$('pctT').textContent=S.pct+'%';$('polyT').textContent=`${S.poly} notas contra ${S.beats} tempos`;
+ $('chanceT').textContent=S.chance+'%';$('gingaT').textContent=S.ginga+'%';$('pctT').textContent=S.pct+'%';
  const u=S.auto?S.subs:used(),ok=S.swing==='samba'?u.includes(4):u.some(x=>x%2===0);
  $('swingT').textContent=SW[S.swing][2]+(S.swing==='straight'||ok?'':S.swing==='samba'?' Só funciona com semicolcheias (4).':' Escolha uma subdivisão par (2, 4, 6 ou 8) para ouvir.');
- const act=[S.mute!=='off'&&(S.mute==='cycle'?`Silêncio ${S.on}:${S.rest}`:`Silêncio ${S.chance}%`),S.polyOn&&`Poli ${S.poly}:${S.beats}`,S.train&&`Até ${S.goal} BPM`].filter(Boolean);
- $('n-rhythm').textContent=S.ph?'Frase, '+total()+' t.':S.auto?'Troca automática':S.mix?(S.beats<7?S.bs.slice(0,S.beats).join(' '):'Por tempo'):SUB[S.sub]+(S.pAuto!=='off'||mask(S.sub)!==ALL(S.sub)?' *':'');$('n-train').textContent=act.length>1?act.length+' ativos':act[0]||'Desligado';
- perms();drawPhrase();
+ const act=[S.mute!=='off'&&(S.mute==='cycle'?`Silêncio ${S.on}:${S.rest}`:`Silêncio ${S.chance}%`),S.train&&`Até ${S.goal} BPM`].filter(Boolean);
+ const rt=S.ph?'Frase, '+total()+' t.':S.auto?'Troca automática':S.mix?(S.beats<7?S.bs.slice(0,S.beats).join(' '):'Por tempo'):SUB[S.sub]+(S.pAuto!=='off'||mask(S.sub)!==ALL(S.sub)?' *':''),pr=S.poly+':'+polyLen();$('n-rhythm').textContent=!S.polyOn?rt:!S.ph&&!S.auto&&!S.mix&&S.sub<2?'Poli '+pr:pr+' + '+rt;$('n-train').textContent=act.length>1?act.length+' ativos':act[0]||'Desligado';
+ perms();drawPhrase();drawPoly();
  if(!on)shown=S.auto?S.subs[0]:S.sub;if(!on||S.pAuto==='off')shownMask=!on&&S.pAuto!=='off'?combos(shown,Math.min(S.pN,shown))[0]:mask(shown);grid();if(out)out.gain.value=(S.vol/100)**2}
+function drawPoly(){const D=polyLen(),n=S.poly,V=['apagada','normal','forte'],s=(x,a)=>`${x} ${a}${x>1?'s':''}`;
+ nine('pnums',x=>x===n);
+ $('polyT').textContent=S.polySpan==='bar'?`${s(n,'nota')} contra ${s(D,'tempo')}`:`${s(n,'nota')} em ${s(D,'tempo')}`+(S.beats%D&&D%S.beats?`, volta ao tempo 1 a cada ${mcm(D,S.beats)/S.beats} compassos`:'');
+ $('pbeats').innerHTML=Array.from({length:D},(_,i)=>`<i>${S.polySpan==='beats'?i+1:i%S.beats+1}</i>`).join('');
+ $('pcells').innerHTML=polyPat().map((v,i)=>`<button data-i="${i}" class="v${v}" aria-label="Nota ${i+1} de ${n}: ${V[v]}"></button>`).join('');
+ const b=S.bpm*n/S.beats;$('pswap').hidden=S.polySpan!=='bar';$('pswap').disabled=n>12||n===S.beats||b<20||b>300}
 const set=o=>{Object.assign(S,o);if(o.mix){S.auto=false;S.bs=S.bs||Array(12).fill(S.sub)}if(o.auto)S.mix=false;paint();save()};
 const setBpm=v=>{v=clamp(Math.round(v)||S.bpm,20,300);if(on)base=v;set({bpm:v})};
 function presets(){$('list').replaceChildren(...[...(ultima?[['Continuar de onde parei',ultima]]:[]),...mine.map((p,i)=>[p[0],p[1],i]),...BUILT].map(([n,c,i])=>{const d=document.createElement('div'),b=document.createElement('button');d.className='pre';b.className='go';b.textContent=n;
- b.onclick=()=>{const r=on;if(r)stop();S={...DEF,vol:S.vol,sound:S.sound,clickVol:S.clickVol,subSound:S.subSound,subVol:S.subVol,phVol:S.phVol,...copy(c)};fix(S);S.acc=[...S.acc];sel=0;past=[];paint();save();if(r)start();go('play')};d.append(b);
+ b.onclick=()=>{const r=on;if(r)stop();S={...DEF,vol:S.vol,sound:S.sound,clickVol:S.clickVol,subSound:S.subSound,subVol:S.subVol,phVol:S.phVol,polySound:S.polySound,polyVol:S.polyVol,...copy(c)};fix(S);S.acc=[...S.acc];sel=0;past=[];paint();save();if(r)start();go('play')};d.append(b);
  if(i!=null){const x=document.createElement('button');x.textContent='Apagar';x.ariaLabel='Apagar '+n;x.onclick=()=>{const[old]=mine.splice(i,1);write('ct.presets',mine);presets();paint();const u=document.createElement('button');u.textContent='Desfazer: '+n;u.onclick=()=>{mine.splice(i,0,old);write('ct.presets',mine);presets();paint()};$('list').prepend(u)};d.append(x)}return d}))}
 
 /* controles */
@@ -485,7 +509,7 @@ $('pn').onclick=e=>{const c=e.target.dataset.c1;if(c!=null)set({pN:+c})};
 $('shift').onclick=()=>{const n=pNow(),m=mask(n);setPat((m<<1|m>>(n-1))&ALL(n))};
 const icon=()=>{$('play').innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 3l14 9-14 9z"/></svg>';$('play').ariaLabel=on?'Parar':'Tocar'};
 let view='play';const tab={rhythm:'beats',train:'mute'};
-function go(v){view=v;all('main>section').forEach(x=>x.hidden=x.id!=='v-'+v);all('#now button').forEach(b=>b.setAttribute('aria-expanded',b.dataset.go===v));
+function go(v){view=v;all('main>section').forEach(x=>x.hidden=x.id!=='v-'+v);all('#now [data-go]').forEach(b=>b.setAttribute('aria-expanded',b.dataset.go===v));
  $('mini').hidden=v==='play';$('status').hidden=v!=='play';if(tab[v])open(v,tab[v]);document.querySelector('main').scrollTop=0;mostra()}
 // deixa à vista o som escolhido, já que a fileira de sons rola de lado
 const mostra=()=>all('.voz .chips,.rola').forEach(c=>{const b=c.querySelector('[aria-pressed=true]');if(b&&c.offsetWidth)c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.offsetWidth-b.offsetWidth)/2});
@@ -508,7 +532,12 @@ $('bpmIn').onchange=e=>{setBpm(+e.target.value);e.target.value=S.bpm};$('bpmIn')
 let taps=[];$('tap').onpointerdown=()=>tap();$('tap').onkeydown=e=>{if(!e.repeat&&e.key==='Enter')tap()};
 function tap(){const n=performance.now();if(taps.length&&n-taps[taps.length-1]>3100)taps=[];taps.push(n);taps=taps.slice(-6);if(taps.length>1)setBpm(60000*(taps.length-1)/(n-taps[0]))}
 $('grid').onclick=e=>{const b=e.target.closest('.beat')?.dataset.b;if(b==null)return;const a=[...S.acc];a[b]=(a[b]+3)%4;set({acc:a})};
-$('cells').onclick=e=>{const i=e.target.dataset.i;if(i!=null)setPat(mask(pNow())^1<<i)};$('allOn').onclick=()=>setPat(ALL(pNow()));
+$('bt').onclick=e=>{const d=+e.target.dataset.d;if(d)set({beats:clamp(S.beats+d,1,12)})};
+$('cells').onclick=e=>{const i=e.target.dataset.i;if(i!=null)setPat(mask(pNow())^1<<i)};$('pnums').onclick=e=>{const n=+e.target.dataset.n;if(n)set({poly:n,polyOn:true})};
+$('pcells').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const p=[...polyPat()];p[i]=(p[i]+1)%3;set({polyPat:{...S.polyPat,[S.poly]:p},polyOn:true})};
+// troca os papéis: a segunda voz vira o tempo. O BPM muda junto para o compasso durar o mesmo
+$('pswap').onclick=()=>{const v=S.bpm*S.poly/S.beats;set({beats:S.poly,poly:S.beats,polyOn:true});setBpm(v)};
+$('allOn').onclick=()=>setPat(ALL(pNow()));
 $('nums').onclick=e=>{const n=+e.target.dataset.n;if(n)set(pickSub(n))};
 all('[data-t]').forEach(b=>b.onclick=()=>set({[b.dataset.t]:!S[b.dataset.t]}));
 $('pd').ontoggle=()=>perms();

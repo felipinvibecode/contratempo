@@ -7,7 +7,7 @@ Metrônomo de estudo em português, gratuito e sem anúncios. Funciona no navega
 - Click, subdivisão e frase em vozes independentes
 - Swing, incluindo samba com balanço ajustável
 - Frases em blocos de 1 a 9 notas, com partitura
-- Treze sons, com percussão brasileira, e sete cores
+- Dezessete sons, com percussão brasileira, e sete cores
 - Polirritmo, treino de velocidade e presets
 
 ## Arquivos
