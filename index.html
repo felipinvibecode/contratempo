@@ -49,8 +49,8 @@ main section{padding-block:4px 24px}
 #now>button{padding:5px 4px;line-height:1.2;font-size:14px;min-height:48px;white-space:nowrap}#now>button span{display:block;overflow:hidden;text-overflow:ellipsis}#bt{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}#bt button{background:none;padding:0;font-size:24px;color:var(--hot);min-height:48px}#bt button:disabled{opacity:.3}#bt span{line-height:1}#bt b{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}#now small{display:block;font-size:13px;color:var(--dim)}
 #now button[aria-expanded=true]{background:var(--fill)}#now [aria-expanded=true] small{color:var(--ink)}
 .tabs{display:flex;position:sticky;top:0;background:var(--bg);z-index:1;border-bottom:1px solid var(--line);margin-bottom:12px}
-.tabs button{flex:1 1 auto;background:none;border-radius:0;padding:8px 4px;font-size:15px;color:var(--dim);border-bottom:3px solid transparent}
-.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
+.tabs [data-tab]{flex:1 1 auto;background:none;border-radius:0;padding:8px 4px;font-size:15px;color:var(--dim);border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
 summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--hot);list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px}details[open]>summary::after{content:"−"}
 .lh p{margin:0}#phUndo,#shX{background:none;color:var(--hot);padding:0 4px;flex:none}#phUndo:disabled,#acts button:disabled{opacity:.35}
 #seq{display:grid;gap:8px;margin-top:4px}
@@ -77,8 +77,8 @@ summary{min-height:52px;display:flex;align-items:center;justify-content:space-be
 #v-play{position:relative}.orb{position:absolute;left:0;bottom:12px;width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--hot)}.orb.dir{left:auto;right:0}
 .orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cores{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;margin-bottom:18px}.cores button{width:44px;height:44px;padding:0;border-radius:50%;background:none;display:grid;place-items:center}.cores i{width:30px;height:30px;border-radius:50%}.cores [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
-.voz .chips,.rola{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.rola{margin-inline:0;padding-inline:0}.voz .chips::-webkit-scrollbar,.rola::-webkit-scrollbar{display:none}.voz .chips button,.rola button{flex:none}
-.cab{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;background:var(--bg);margin-bottom:10px;padding-block:4px}.cab h2{margin:0}.cab button{padding:0;width:44px;border-radius:50%;display:grid;place-items:center;color:var(--hot)}.cab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.voz .chips,.chips.rola{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.rola{margin-inline:0;padding-inline:0}.voz .chips::-webkit-scrollbar,.rola::-webkit-scrollbar{display:none}.voz .chips button,.rola button{flex:none}
+.cab{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;background:var(--bg);margin-bottom:10px;padding-block:4px}.cab h2{margin:0}.cab button,.x{padding:0;width:44px;border-radius:50%;display:grid;place-items:center;color:var(--hot)}.x{flex:none;margin:0 0 4px 8px}.cab svg,.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #dial{position:relative;width:min(80vw,340px,max(230px,calc(100vh - 390px)));margin:auto}
 #dial svg{display:block;width:100%;touch-action:none;cursor:grab;border-radius:50%}
 #face{position:absolute;inset:0;display:grid;grid-template-columns:44px 112px 44px;align-items:center;justify-content:center;pointer-events:none}
@@ -120,7 +120,7 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <button class="orb" data-go="sound" aria-label="Configurações de som"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
 <button class="orb dir" data-go="presets" aria-label="Presets"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
 </section>
-<section id="v-rhythm" hidden><div class="tabs"><button data-tab="beats">Compasso</button><button data-tab="phrase">Frase</button><button data-tab="poly">Polirritmo</button><button data-tab="swing">Swing</button></div>
+<section id="v-rhythm" hidden><div class="tabs"><button data-tab="beats">Compasso</button><button data-tab="phrase">Frase</button><button data-tab="poly">Polirritmo</button><button class="x" data-go="play" aria-label="Fechar Ritmo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="t-beats" hidden>
 <div data-if="mix" id="bts"></div>
 <div id="one"><p id="subT"></p><div id="nums" class="nine"></div>
@@ -129,7 +129,10 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <div data-if="auto"><p>Subdivisões que entram na troca:</p><div id="asubs" class="nine"></div>
 <div class="chips sub" data-k="order"><button data-v="seq">Em ordem</button><button data-v="pong">Vai e volta</button><button data-v="rand">Aleatória</button></div>
 <div class="row"><span>Trocar a cada (compassos)</span><div class="step" data-s="every" data-min="1" data-max="16"></div></div></div>
-<div class="row"><span>Vozes</span><div class="chips"><button data-t="clickOn">Click</button><button data-t="subOn">Subdivisão</button></div></div>
+<p class="sub">Swing</p><div id="swings" class="chips"></div><p id="swingT"></p>
+<div data-if="swing=samba"><label for="ginga">Balanço: <b id="gingaT"></b></label><input id="ginga" type="range" min="0" max="100" data-r="ginga"><div class="ends"><span>Quase nada</span><span>Caricato</span></div></div>
+<div data-if="swing=custom"><label for="pct">Posição da nota fraca: <b id="pctT"></b></label><input id="pct" type="range" min="50" max="75" data-r="pct"></div>
+<div class="row sub"><span>Vozes</span><div class="chips"><button data-t="clickOn">Click</button><button data-t="subOn">Subdivisão</button></div></div>
 <details id="more"><summary><span>Mais opções</span></summary>
 <div class="row"><label for="mix">Uma subdivisão para cada tempo</label><input id="mix" type="checkbox" data-c="mix"></div>
 <div class="row"><label for="auto">Trocar de subdivisão sozinho</label><input id="auto" type="checkbox" data-c="auto"></div>
@@ -162,13 +165,8 @@ form{display:flex;gap:8px;margin-bottom:12px}form input{flex:1;height:44px;borde
 <div class="row sub"><span>Tocar junto</span><div class="chips"><button data-t="clickOn">Click</button><button data-t="subOn">Subdivisão</button></div></div>
 <p>Som da segunda voz:</p><div class="chips rola" data-k="polySound"><button data-v="mid">Wood médio</button><button data-v="block">Woodblock</button><button data-v="low">Wood grave</button><button data-v="claveR">Clave</button><button data-v="tamb">Tamborim</button><button data-v="bongo">Bongô</button><button data-v="aroR">Aro</button><button data-v="agogo">Agogô</button><button data-v="ganzaR">Ganzá</button><button data-v="click">Clique</button><button data-v="beep">Bipe</button><button data-v="hat">Chimbal</button><button data-v="clave">Clave digital</button><button data-v="aro">Aro digital</button><button data-v="ganza">Ganzá digital</button></div>
 </div>
-<div id="t-swing" hidden>
-<div id="swings" class="chips"></div><p id="swingT"></p>
-<div data-if="swing=samba"><label for="ginga">Balanço: <b id="gingaT"></b></label><input id="ginga" type="range" min="0" max="100" data-r="ginga"><div class="ends"><span>Quase nada</span><span>Caricato</span></div></div>
-<div data-if="swing=custom"><label for="pct">Posição da nota fraca: <b id="pctT"></b></label><input id="pct" type="range" min="50" max="75" data-r="pct"></div>
-</div>
 </section>
-<section id="v-train" hidden><div class="tabs"><button data-tab="mute">Silêncio</button><button data-tab="speed">Velocidade</button></div>
+<section id="v-train" hidden><div class="tabs"><button data-tab="mute">Silêncio</button><button data-tab="speed">Velocidade</button><button class="x" data-go="play" aria-label="Fechar Treino"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="t-mute" hidden>
 <div class="chips" data-k="mute"><button data-v="off">Desligado</button><button data-v="random">Aleatório</button><button data-v="cycle">Em ciclo</button></div>
 <div class="sub" data-if="mute=random"><p>O que some</p><div class="chips" data-k="unit"><button data-v="note">Nota</button><button data-v="beat">Tempo</button><button data-v="bar">Compasso</button></div>
@@ -432,7 +430,7 @@ let nine;function paint(){
 
  $('chanceT').textContent=S.chance+'%';$('gingaT').textContent=S.ginga+'%';$('pctT').textContent=S.pct+'%';
  const u=S.auto?S.subs:used(),ok=S.swing==='samba'?u.includes(4):u.some(x=>x%2===0);
- $('swingT').textContent=SW[S.swing][2]+(S.swing==='straight'||ok?'':S.swing==='samba'?' Só funciona com semicolcheias (4).':' Escolha uma subdivisão par (2, 4, 6 ou 8) para ouvir.');
+ $('swingT').hidden=S.swing==='straight';$('swingT').textContent=SW[S.swing][2]+(S.swing==='straight'||ok?'':S.swing==='samba'?' Só funciona com semicolcheias (4).':' Escolha uma subdivisão par (2, 4, 6 ou 8) para ouvir.');
  const act=[S.mute!=='off'&&(S.mute==='cycle'?`Silêncio ${S.on}:${S.rest}`:`Silêncio ${S.chance}%`),S.train&&`Até ${S.goal} BPM`].filter(Boolean);
  const rt=S.ph?'Frase, '+total()+' t.':S.auto?'Troca automática':S.mix?(S.beats<7?S.bs.slice(0,S.beats).join(' '):'Por tempo'):SUB[S.sub]+(S.pAuto!=='off'||mask(S.sub)!==ALL(S.sub)?' *':''),pr=S.poly+':'+polyLen();$('n-rhythm').textContent=!S.polyOn?rt:!S.ph&&!S.auto&&!S.mix&&S.sub<2?'Poli '+pr:pr+' + '+rt;$('n-train').textContent=act.length>1?act.length+' ativos':act[0]||'Desligado';
  perms();drawPhrase();drawPoly();
@@ -513,7 +511,7 @@ function go(v){view=v;all('main>section').forEach(x=>x.hidden=x.id!=='v-'+v);all
  $('mini').hidden=v==='play';$('status').hidden=v!=='play';if(tab[v])open(v,tab[v]);document.querySelector('main').scrollTop=0;mostra()}
 // deixa à vista o som escolhido, já que a fileira de sons rola de lado
 const mostra=()=>all('.voz .chips,.rola').forEach(c=>{const b=c.querySelector('[aria-pressed=true]');if(b&&c.offsetWidth)c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.offsetWidth-b.offsetWidth)/2});
-function open(v,t){tab[v]=t;all('[id^=t-]',$('v-'+v)).forEach(x=>x.hidden=x.id!=='t-'+t);all('.tabs button',$('v-'+v)).forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));document.querySelector('main').scrollTop=0;mostra()}
+function open(v,t){tab[v]=t;all('[id^=t-]',$('v-'+v)).forEach(x=>x.hidden=x.id!=='t-'+t);all('.tabs [data-tab]',$('v-'+v)).forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));document.querySelector('main').scrollTop=0;mostra()}
 all('[data-tab]').forEach(b=>b.onclick=()=>open(view,b.dataset.tab));
 // tocar de novo no menu aberto também volta ao BPM
 all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go===view?'play':b.dataset.go));
